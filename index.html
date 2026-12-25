@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10233a"><title>智分溯源 · 四岗演练</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#132940;font:15px/1.55 system-ui,sans-serif}main{max-width:620px;margin:auto;padding:15px 14px 55px}header,.row,nav,.buttons{display:flex;align-items:center;justify-content:space-between;gap:7px}header{padding:3px 0 13px}b{font-weight:750}h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:1px}h2{font-size:18px}small,.sub{font-size:13px;color:#52667b}button,select,input,textarea{font:inherit;border:1px solid #d3dfe9;border-radius:10px;padding:10px;background:white;color:#1a3854;min-height:45px;max-width:100%}button,select{font-weight:650;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}nav button,.buttons button{flex:1;padding:9px 2px;font-size:14px}button.on{background:#163554;color:white;border-color:#163554}section,details{background:white;border:1px solid #dce4ed;border-radius:17px;margin:12px 0;padding:15px;box-shadow:0 3px 7px #142c4505}section>*+*,details>*+*{margin-top:12px}.hero{background:#10273f;color:white;border:none}.hero .sub,.hero small{color:#bbccde}.mint{color:#64ebce}.track{height:5px;background:#324961;border-radius:5px;overflow:hidden}.track div{height:100%;background:#5be4c3}button.go{background:#006e60;color:white;border-color:transparent;width:100%;font-size:16px}.hero .go{color:#092e31;background:#60e3c2}.badge{background:#e1f5ed;border-radius:7px;color:#086655;padding:4px 8px;font-size:12px}.panel{background:#f2f6fa;padding:11px;border-radius:12px}.hint{color:#895014;background:#fff4dc;border-radius:10px;padding:10px;font-size:14px}table{width:100%;text-align:center;border-collapse:collapse}td,th{padding:8px 2px;border-bottom:1px solid #edf1f4;font-size:14px}th{color:#566d85}summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 monospace}textarea{width:100%;font:14px/1.6 monospace}dialog{width:min(94%,480px);border:none;border-radius:18px;padding:19px;color:inherit}dialog::backdrop{background:#0e233ac7}dialog>*+*{margin-top:14px}#toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#162d45;color:white;width:max-content;max-width:90%;border-radius:12px;padding:12px;z-index:9}svg{width:100%;display:block;border-radius:12px}.danger{color:#ac3026;background:#fff3ef}.mono{font-family:monospace;font-weight:bold;font-size:18px}.room{display:flex;gap:5px}.room input{min-width:0;flex:1}.room button{white-space:nowrap}.dim{opacity:.65}#network{font-size:13px;color:#705116}button:disabled{opacity:.5}li{margin:7px 0}ol{padding-left:22px}#actions button{margin-top:7px}button.focus{outline:3px solid #41bda7;outline-offset:1px}footer{text-align:center;color:#566d85;font-size:12px}select{font-size:14px}
+</style>
+<main>
+<header><div><h1>智分溯源</h1><small>WX017　/　四岗模拟训练</small></div><button onclick="rooms.showModal()">多人联排 ↗</button></header>
+<div id="network"></div>
+<div class="row"><select id="mode" aria-label="练习模式"><option value="0">单人 · 跟随全流程</option><option value="2">只练 2 号 · 视觉</option><option value="1">只练 1 号 · 验收</option><option value="3">只练 3 号 · 派工</option><option value="4">只练 4 号 · 孪生</option></select><button onclick="restart()">重新演练</button></div>
+<div id="app"></div>
+<details><summary>2 号手写代码练习 · 四项</summary><p class="sub">填入缺失表达式，手机按参考写法对照，不运行 Python。正式程序仍需 F5 校验。</p><div id="quiz"></div><button onclick="check()">校验答案</button> <span id="score"></span><details><summary>查看完整写法</summary><pre id="solution"></pre></details></details>
+<details><summary>操作顺序与练习说明</summary><p>单人跟随会自动换岗。选「只练」时，点代演让队友完成中间步骤。多人请先进入同一房间，再各自选岗。练习将签收固定为 1、2、4 号依次进行，现场可以分别签收。</p><p>使用脚本样件和虚拟读数。M3 是人工隔离情景，你的三分类实时模型不包含 M3。设备动作仅用于熟悉按钮，真实方向、速度和启停条件以现场核验为准。</p><p>首次联网完整打开后，等底部显示离线可用，再用飞行模式刷新验证。浏览器清除缓存后需重新联网。</p><ol id="list"></ol></details>
+<footer>纯模拟 · 无摄像头权限 · 不连接实机<br><span id="cache"></span></footer>
+</main>
+<dialog id="rooms"><div class="row"><h2>多人联排</h2><button onclick="rooms.close()">关闭</button></div><p>一人建房，其他人输入相同房间号。每人选自己的岗位，按提示轮流操作。</p><p class="hint">公共 MQTT 测试服务只传随机房间号、岗位和模拟进度。房间无身份验证，请勿输入个人信息。所有人离线后房间可能失效。</p><button class="go" onclick="join(randomId())">创建新房间</button><div class="room"><input id="code" placeholder="8 位房间号" maxlength="8" autocomplete="off"><button onclick="join(code.value)">加入</button></div><div id="share"></div><button onclick="leave()">退出联排，回到单人</button></dialog>
+<aside id="toast" hidden></aside>
+<script>
+const $=id=>document.getElementById(id), app=$('app'),mode=$('mode'),rooms=$('rooms'),code=$('code');
+const roles=['','测量验收','视觉设备','派工采集','孪生续传'],samples=['M4 × 20 mm','M3 · 订单外','M5 × 28 mm'],steps=[];
+let part=-1;
+function add(r,a,h,s='',event='',tab=''){steps.push({r,a,h,s,event,tab,part})}
+add(3,'调出订单 WX017','核对维修配料订单，准备本轮批次 B01。','收到维修配料任务，我先核对订单。')
+add(3,'接单并派工','向 1、2、4 号发送任务，等待三个回执。','本批次 B01 已派发，请各岗确认。')
+for(let r of [1,2,4])add(r,'确认收到任务','核对 WX017 和 B01。签收后还要等 1 号逐件开单。',r+' 号已收到本批任务。')
+add(4,'打开工位孪生','检查入料口、传送带、相机和双滚筒。','我负责观察实机状态和云端记录。')
+add(4,'开启云同步','核对本地起始记录和待传数均为零。','同步已开启，等待首件。','online')
+add(2,'实时相机','切到检测画面，使用本练习的模拟相机。','视觉检测就绪，请 1 号开单。','camera','视觉台')
+add(2,'连接','在设备台核对模拟 U4，再连接。连接不会启动。','','connected','设备台')
+for(part=0;part<3;part++){
+ let id='S0'+(part+1),iso=part===1,sp=samples[part];
+ if(iso)add(4,'暂停云同步','先确认首件四条记录已收到回执。只暂停模拟云同步，手机保持联网。','本地继续记录，云端暂停接收。','pause')
+ add(1,'卡尺测量','取 '+id+'，查看模拟卡尺读数。',id+' 的卡尺基准为 '+sp+'。','measure')
+ add(1,'按卡尺基准开单','核对 B01/'+id+'/1，选择对应规格。','请 2 号复核 '+id+'。','job')
+ add(2,'清空视野','核对件号，保持空场五帧，解除上一件的锁定。','当前件号为 '+id+'。','clear','视觉台')
+ if(!iso){
+ add(2,'正转','演练预设输送方向已核对。只启动模拟传送带，不用三路联启。','','belt','设备台')
+ add(2,'点动','模拟单件上料，观察检测区。本练习点动后自动卸力。','','feed','设备台')
+ add(2,'停止电机','模拟件到达检测区，先停带复核，滚筒保持停止。','','halt','设备台')
+ }
+ add(2,iso?'模拟异常件复核':'查看稳定识别','练习中点此模拟识别回执。电脑实时版符合条件会自动上报。'+(iso?' M3 按脚本人工复核，保持停机。':''),iso?'实物复核为 M3，本件隔离，不投入滚筒。':'视觉读数为 '+sp+'，与卡尺一致，请 3 号确认空闲。','vision','视觉台')
+ if(!iso){
+ add(3,'确认已等到空闲','核对当前试次，确认分拣设备空闲，准备采样。','本件已等到空闲，请 2 号分拣。','idle')
+ add(2,'启动 / 调速','在 01 出料滚筒区启动模拟双滚筒。','已核对规格和长度，开始模拟分拣。','roller','设备台')
+ add(2,'正转','传送带将已复核的单件送往双滚筒。','','transport','设备台')
+ add(3,'核对设备采样','查看滚筒 PWM 和编码器模拟读数，关联到本件。','已记录本件的设备运行数据。','machine')
+ add(2,'全部停止','样件已到模拟收集盒。停止传送带和滚筒，核对停稳。','设备已停，请 1 号确认落点。','stop','设备台')
+ }
+ add(1,'确认实收并结单',iso?'选择未投料，不计入交付。':'核对实物落点，选择对应的盒位。',iso?'S02 已隔离，不计入交付。':id+' 实物与盒位一致。','result')
+}
+part=-1;
+add(4,'只读查账','逐件核对记录数和待传数 4/0、3/3、4/4。','本地 11 条，云端确认 4 条，待传 7 条。','query')
+add(4,'恢复云同步','模拟补传七条记录，等待回执清零。','三件共 11 条，待传已清零。','resume')
+add(1,'逐件核差','核对实收两件、隔离一件。不要把未投料计入交付。','M4 和 M5 各一件，隔离一件。','audit')
+add(3,'结束派工','确认三个回执，三件均已结单，待传为零。','本批次演练结束。')
+const N=steps.length;
+let room='',client=null,online=false,timer,peers={},myid=randomId(),tab='视觉台',n=0,role=3;
+function randomId(){return Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()}
+function read(k){try{return localStorage.getItem('wx017v2'+k)||''}catch{return ''}}
+function save(k,v){try{localStorage.setItem('wx017v2'+k,v)}catch{}}
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2600)}
+function done(e,i){return steps.slice(0,n).some(x=>x.event===e&&(i===undefined||x.part===i))}
+function current(){return steps[n]||{r:0,part:-1,a:'已完成'}}
+function focusRole(){role=+mode.value||current().r||3;if(!room&&current().tab)tab=current().tab}
+function advance(to){n=to;save(room,n);if(!room)focusRole();render();send();window.scrollTo(0,0)}
+function act(k){if(k!==n||n>=N)return;if(room&&!online)return toast('等待联排连接恢复');if(current().r!==role)return toast('等当前岗位完成');const sel=$('choice');if(sel&&sel.value!==sel.dataset.ok)return toast('再核对卡尺、件号和实物去向');advance(n+1)}
+function skip(){let k=n;while(k<N&&steps[k].r!==+mode.value)k++;advance(k)}
+function restart(){if(room){rooms.showModal();return}if(confirm('从头开始本机练习？'))advance(0)}
+mode.onchange=()=>{save('mode',mode.value);focusRole();render()}
+function choose(r){role=r;if(!room&&+mode.value){mode.value=String(r);save('mode',r)}render();send()}
+function switchTab(t){tab=t;render()}
+function btn(label,fn,cls=''){return '<button class="'+cls+'" onclick="'+fn+'">'+label+'</button>'}
+function view(i){
+const active=i>=0&&done('job',i)&&!done('result',i),seen=active&&done('vision',i),moving=active&&done('transport',i)&&!done('stop',i),placed=active&&(done('feed',i)||seen);
+const x=moving?56:155;
+return `<svg viewBox="0 0 332 132" role="img" aria-label="模拟产线，右侧入料，左侧滚筒"><defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#24435c"/></pattern></defs><rect width="332" height="132" fill="#10273f"/><rect width="332" height="132" fill="url(#grid)"/><g fill="#c4d9ed" font-size="11" text-anchor="middle"><text x="51" y="23">双滚筒</text><text x="161" y="23">相机检测区</text><text x="287" y="23">入料口</text></g><rect x="90" y="45" width="226" height="48" rx="15" fill="#496783"/><path d="M101 69H307" stroke="#96b2c6" stroke-width="30" stroke-dasharray="3 11"/><g stroke="#90b3ce" stroke-width="15" stroke-linecap="round"><path d="M21 53H75M21 85H75"/></g><rect x="116" y="34" width="92" height="68" rx="6" fill="#43e4bd17" stroke="#50e9c2" stroke-dasharray="5 3"/>${placed?'<g transform="translate('+x+',68) rotate(-14)" fill="#f4ce82" stroke="#543a22"><rect x="-14" y="-5" width="39" height="10"/><rect x="-20" y="-10" width="8" height="20"/><path d="M-6 -5l-3 10M1 -5l-3 10M8 -5l-3 10M15 -5l-3 10M22 -5l-3 10"/></g>':''}<text x="165" y="121" fill="#65efcf" text-anchor="middle" font-size="12">${seen?samples[i]:active?(done('clear',i)?(placed?'模拟件已到位':'等单件'):'请清场'):'等开单'} </text></svg>`
+}
+
+function render(){
+const s=current(),i=s.part,me=role===s.r,ok=me&&(!s.tab||s.tab===tab),closed=done('resume'),paused=done('pause')&&!closed;
+const count=[0,1,2].map(j=>['job','vision','machine','result'].filter(e=>done(e,j)).length),total=count.reduce((a,b)=>a+b),wait=paused?total-4:0;
+let belt=i>=0&&((done('belt',i)&&!done('halt',i))||(done('transport',i)&&!done('stop',i))),roll=i>=0&&done('roller',i)&&!done('stop',i);
+let html=`<section class="hero"><div class="row"><b class="mint">${n===N?'演练完成':s.r+' 号 · '+roles[s.r]}</b><small>${n} / ${N} 步</small></div><div class="track"><div style="width:${n/N*100}%"></div></div><h2>${n===N?'本地 11 条 · 待传 0 条':(i>=0?'S0'+(i+1)+'　':'')+s.a}</h2><p class="sub">${s.h||'M4、M5 各交付一件，M3 隔离。'}</p>${n<N&&!me?(room?'<p class="mint">等 '+s.r+' 号操作，当前为 '+role+' 号</p>':+mode.value?btn('代演队友，进入我的下一步','skip()','go'):btn('切到 '+s.r+' 号','choose('+s.r+')','go')):''}</section>`;
+html+='<nav>'+roles.map((a,k)=>k?btn(k+' 号<br>'+a,'choose('+k+')',role===k?'on':''):'').join('')+'</nav>';
+html+=`<section><div class="row"><h2>${['','卡尺与实收','视觉与设备','调度台','工位孪生'][role]}</h2><span class="badge">${i<0?'B01':'B01/S0'+(i+1)+'/1'} · 模拟</span></div>`;
+if(role===2){
+html+='<div class="buttons">'+['视觉台','设备台'].map((t,j)=>btn(j?'设备台 · 8787':'视觉台 · 检测',"switchTab('"+t+"')",tab===t?'on':'')).join('')+'</div>';
+if(me&&!ok)html+='<div class="hint">请先切到上面的「'+s.tab+'」</div>';
+if(tab==='视觉台')html+=view(i)+'<div class="sub">'+(done('camera')?'模拟相机在线':'等待打开实时相机')+'　'+(i>=0&&done('vision',i)?(i===1?'人工隔离':'稳定识别 · 3 帧'):'')+'</div>';
+else{
+html+='<div class="row"><b>分拣机 · 单板操作台</b><small>U4 '+(done('connected')?'已连接':'未连接')+'</small></div>';
+for(const [title,state,buttons] of [['01　出料滚筒',roll?'运转中':'已停',['启动 / 调速','停止滚筒']],['02　入料舵机','已卸力',['点动','连续转动','卸力']],['03　传送带电机',belt?'正转中':'已停',['正转','反转','停止电机']]]){
+html+='<div class="panel"><div class="row"><b>'+title+'</b><small>'+state+'</small></div><div class="buttons" style="margin-top:8px">'+buttons.map(t=>device(t)).join('')+'</div></div>'
+}
+html+='<div class="buttons">'+device('一键启动三路')+device('全部停止')+'</div>'
+}
+}
+function device(t){return ok&&s.a===t?btn(t,'act('+n+')','on focus'):btn(t,"toast('按上方步骤练习，其他操作不改变模拟状态')",t==='全部停止'?'danger':'dim')}
+if(role===1){
+html+='<div class="panel">'+(i>=0&&done('measure',i)?'卡尺基准　<b>'+samples[i]+'</b>':'订单　M4 × 20 mm　/　M5 × 28 mm')+'</div>'
+if(me&&['job','result'].includes(s.event)){
+const job=s.event==='job',v=job?['M4','M3','M5'][i]:['M4 盒','未投料','M5 盒'][i];
+html+='<select style="width:100%" id="choice" data-ok="'+v+'"><option value="">选择'+(job?'卡尺规格':'实收结果')+'</option>'+(job?['M3','M4','M5','M6']:['M4 盒','M5 盒','M6 盒','未投料']).map(a=>'<option>'+a+'</option>').join('')+'</select>'
+}}
+if(role===3)html+=`<div class="panel"><b>WX017　维修配料</b><p>签收 ${Math.min(3,Math.max(0,n-2))} / 3　·　${n===N?'已结单':n>=2?'已派工':'待派工'}</p><p class="sub">1 号 ${n>=3?'✓':'…'}　2 号 ${n>=4?'✓':'…'}　4 号 ${n>=5?'✓':'…'}</p></div><div class="row"><b>U4 模拟采样</b><span>${roll?'PWM 32% · 86 pps':'空闲 · 0 pps'}</span></div>`
+if(role===4)html+=view(i)+`<div class="row"><b>${paused?'云同步已暂停':done('online')?'云同步开启':'未开启同步'}</b><span>本地 ${total}　待传 ${wait}</span></div>`
+if(ok&&!(role===2&&tab==='设备台'&&s.tab&&s.a!=='连接'))html+=btn(s.a,'act('+n+')','go focus')
+if(me&&s.s)html+='<div class="panel"><small>现场可以这样说</small><p>“'+s.s+'”</p></div>'
+html+='</section><section><div class="row"><h2>逐件台账</h2><small>已确认 '+(total-wait)+' / '+total+'</small></div><table><tr><th>试次</th><th>状态</th><th>记录</th><th>待传</th></tr>'+count.map((c,j)=>'<tr><td>S0'+(j+1)+'</td><td>'+(done('result',j)?['M4 盒','未投料','M5 盒'][j]:done('machine',j)?'待验收':done('vision',j)?(j===1?'待隔离':'待分拣'):c?'待视觉':'待开单')+'</td><td>'+c+'</td><td>'+(paused&&j?c:0)+'</td></tr>').join('')+'</table></section>'
+html+='<details><summary>操作记录 · '+n+' 步</summary>'+steps.slice(0,n).reverse().map(a=>'<p>'+a.r+' 号　'+a.a+'</p>').join('')+'</details>'
+app.innerHTML=html;net()
+}
+function net(){
+const present=Object.values(peers).filter(x=>Date.now()-x.time<15000).map(x=>x.role)
+$('network').textContent=room?'房间 '+room+' · '+(online?'在线岗位 '+[...new Set([role,...present])].sort().join(' / '):'连接中，暂缓操作'):''
+mode.hidden=!!room
+}
+let pulse,topic;
+function send(){if(online&&client?.connected)client.publish(topic,JSON.stringify([myid,n,role]),{qos:0,retain:false})}
+function leave(){
+clearInterval(pulse);online=false;room='';peers={};if(client)client.end(true);client=null;
+rooms.close();$('share').innerHTML='';try{history.replaceState(null,'',location.pathname)}catch{}init()
+}
+function join(v){
+v=v.trim().toUpperCase();if(!/^[A-F0-9]{8}$/.test(v))return alert('请填写 8 位房间号，仅含 0–9、A–F')
+if(location.protocol==='file:')return alert('联排请用 GitHub 网页链接打开')
+if(!window.mqtt)return alert('联排模块未加载，请联网刷新。')
+leave();room=v;role=2;n=Number(read(room))||0;topic='wx017-practice/2026b/'+room;
+history.replaceState(null,'','#'+room);code.value=room;
+$('share').innerHTML='<b>当前房间 '+room+'</b> '+btn('复制邀请链接','copyRoom()')
+const c=client=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'wxp'+myid,clean:true,connectTimeout:9000,reconnectPeriod:3500,keepalive:20,queueQoSZero:false})
+c.on('connect',()=>c.subscribe(topic,(err,g)=>{if(client===c&&!err&&g?.[0]?.qos===0){online=true;send();net()}}))
+c.on('close',()=>{if(c===client){online=false;net()}})
+c.on('error',()=>{})
+c.on('message',(t,b)=>{
+if(c!==client||t!==topic||b.length>60)return
+try{const [id,k,r]=JSON.parse(b.toString());if(id===myid||typeof id!=='string'||!/^[A-F0-9]{8}$/.test(id)||!Number.isInteger(k)||k<0||k>N||![1,2,3,4].includes(r))return
+const fresh=!peers[id];peers[id]={role:r,time:Date.now()};if(k>n){n=k;save(room,n);render()}else net();if(fresh||k<n)send()
+}catch{}
+})
+pulse=setInterval(()=>{send();net()},4000);render()
+}
+async function copyRoom(){try{await navigator.clipboard.writeText(location.href);$('share').firstChild.textContent='链接已复制 · '+room}catch{prompt('复制链接',location.href)}}
+function init(){n=Number(read(''))||0;mode.value=read('mode')||'0';focusRole();render()}
+const answers=['mm / pixels','low <= mm < high','hits >= 3 and not locked','model.predict(frame, imgsz=960, conf=0.22, iou=0.55, verbose=False)[0]']
+$('solution').textContent=`def scale(mm, pixels):
+    return ${answers[0]}
+
+def verify(name, mm, width):
+    if name not in ranges or not 0 < width <= max_width:
+        return False
+    low, high = ranges[name]
+    return ${answers[1]}
+
+def trigger(hits, locked):
+    return ${answers[2]}
+
+def infer(model, frame):
+    return ${answers[3]}`
+$('quiz').innerHTML=['scale · 毫米 / 像素','verify · 长度左闭右开','trigger · 满三帧且未锁定','infer · 推理 960 / 0.22 / 0.55'].map((a,i)=>'<label>'+a+'<textarea autocapitalize="off" spellcheck="false" id="q'+i+'" rows="'+(i===3?3:1)+'" placeholder="填写 return 后面的内容"></textarea></label>').join('')
+function check(){let k=0;answers.forEach((a,i)=>{let el=$('q'+i),ok=el.value.replace(/^return\s+/,'').replace(/\s/g,'')===a.replace(/\s/g,'');el.style.borderColor=ok?'green':'red';k+=Number(ok)});$('score').textContent=k+' / 4'}
+$('list').innerHTML=steps.map(x=>'<li>'+x.r+' 号 · '+x.a+'</li>').join('')
+init()
+if(location.protocol==='https:'){
+let js=document.createElement('script');js.src='mqtt.min.js';document.head.append(js)
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('cache').textContent='单人离线可用 · v1').catch(()=>$('cache').textContent='离线缓存未完成')
+if(/^#[a-f0-9]{8}$/i.test(location.hash)){code.value=location.hash.slice(1);rooms.showModal()}
+}else $('cache').textContent='本地单人版'
+</script></html>
+
