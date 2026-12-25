@@ -1,169 +1,1735 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10233a"><title>智分溯源 · 四岗演练</title>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10141B">
+<title>智分溯源 · WX017 四岗工业 HMI 仿真训练台</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#132940;font:15px/1.55 system-ui,sans-serif}main{max-width:620px;margin:auto;padding:15px 14px 55px}header,.row,nav,.buttons{display:flex;align-items:center;justify-content:space-between;gap:7px}header{padding:3px 0 13px}b{font-weight:750}h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:1px}h2{font-size:18px}small,.sub{font-size:13px;color:#52667b}button,select,input,textarea{font:inherit;border:1px solid #d3dfe9;border-radius:10px;padding:10px;background:white;color:#1a3854;min-height:45px;max-width:100%}button,select{font-weight:650;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}nav button,.buttons button{flex:1;padding:9px 2px;font-size:14px}button.on{background:#163554;color:white;border-color:#163554}section,details{background:white;border:1px solid #dce4ed;border-radius:17px;margin:12px 0;padding:15px;box-shadow:0 3px 7px #142c4505}section>*+*,details>*+*{margin-top:12px}.hero{background:#10273f;color:white;border:none}.hero .sub,.hero small{color:#bbccde}.mint{color:#64ebce}.track{height:5px;background:#324961;border-radius:5px;overflow:hidden}.track div{height:100%;background:#5be4c3}button.go{background:#006e60;color:white;border-color:transparent;width:100%;font-size:16px}.hero .go{color:#092e31;background:#60e3c2}.badge{background:#e1f5ed;border-radius:7px;color:#086655;padding:4px 8px;font-size:12px}.panel{background:#f2f6fa;padding:11px;border-radius:12px}.hint{color:#895014;background:#fff4dc;border-radius:10px;padding:10px;font-size:14px}table{width:100%;text-align:center;border-collapse:collapse}td,th{padding:8px 2px;border-bottom:1px solid #edf1f4;font-size:14px}th{color:#566d85}summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 monospace}textarea{width:100%;font:14px/1.6 monospace}dialog{width:min(94%,480px);border:none;border-radius:18px;padding:19px;color:inherit}dialog::backdrop{background:#0e233ac7}dialog>*+*{margin-top:14px}#toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#162d45;color:white;width:max-content;max-width:90%;border-radius:12px;padding:12px;z-index:9}svg{width:100%;display:block;border-radius:12px}.danger{color:#ac3026;background:#fff3ef}.mono{font-family:monospace;font-weight:bold;font-size:18px}.room{display:flex;gap:5px}.room input{min-width:0;flex:1}.room button{white-space:nowrap}.dim{opacity:.65}#network{font-size:13px;color:#705116}button:disabled{opacity:.5}li{margin:7px 0}ol{padding-left:22px}#actions button{margin-top:7px}button.focus{outline:3px solid #41bda7;outline-offset:1px}footer{text-align:center;color:#566d85;font-size:12px}select{font-size:14px}
+:root{
+  --bg:#10141B;--bg-deep:#0B0E14;--panel:#161B24;--panel-2:#1C222D;--panel-hi:#242C3A;
+  --border:#273040;--border-hi:#39465C;--text:#E7EDF5;--muted:#8F9DB2;--dim:#606E84;
+  --accent:#4A9EFF;--primary:#2563EB;--primary-hover:#3B82F6;--gold:#E2B25E;--amber:#E39B43;
+  --blue:#5CA8FF;--red:#E65C5C;--green:#2EC486;--purple:#8E9CF5;
+  --ok-bg:#12241E;--blue-bg:#142233;--warn-bg:#261F14;--bad-bg:#291619;--gold-bg:#231D14;
+  --p1:#2EC486;--p2:#5CA8FF;--p3:#E2B25E;--p4:#8E9CF5;
+  --mono:Consolas,"Cascadia Code","JetBrains Mono",ui-monospace,monospace;
+  --ui:"Microsoft YaHei UI","PingFang SC",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--ui);-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit;color:var(--text);outline:none}
+button{cursor:pointer;border:1px solid var(--border-hi);background:#1D2430;border-radius:6px;padding:7px 12px;font-weight:600;transition:all .14s ease;touch-action:manipulation;min-height:36px}
+button:hover:not(:disabled){background:var(--panel-hi);border-color:#4B5D7A}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.42;cursor:not-allowed}
+.btn-primary{background:var(--primary);border-color:#3B82F6;color:#F8FAFC}
+.btn-primary:hover:not(:disabled){background:var(--primary-hover)}
+.btn-green{background:var(--green);border-color:#4BE0A2;color:#052118;font-weight:700}
+.btn-green:hover:not(:disabled){background:#42D89B}
+.btn-gold{background:var(--gold);border-color:#F0C97D;color:#1D1405;font-weight:700}
+.btn-gold:hover:not(:disabled){background:#ECC272}
+.btn-purple{background:var(--purple);border-color:#A8B4FF;color:#0C102B;font-weight:700}
+.btn-purple:hover:not(:disabled){background:#A0ACFB}
+.btn-danger{background:#B83232;border-color:#E65C5C;color:#FFF5F5;font-weight:700}
+.btn-danger:hover:not(:disabled){background:#D23C3C}
+.btn-ghost{background:#1D2430;border-color:var(--border-hi);color:#D4DEEC}
+.btn-sm{padding:4px 10px;font-size:12px;min-height:28px}
+select,input[type=text],input[type=number],textarea{background:#0D1118;border:1px solid var(--border);border-radius:6px;padding:7px 10px;color:var(--text)}
+select:focus,input:focus,textarea:focus{border-color:var(--accent)}
+
+/* 脉冲高亮引导 */
+@keyframes pulseRing{
+  0%{box-shadow:0 0 0 0 rgba(46,196,134,.75),0 0 12px rgba(46,196,134,.35)}
+  70%{box-shadow:0 0 0 8px rgba(46,196,134,0),0 0 16px rgba(46,196,134,.45)}
+  100%{box-shadow:0 0 0 0 rgba(46,196,134,0),0 0 12px rgba(46,196,134,.35)}
+}
+.focus-ring{outline:2px solid #56E1BF!important;outline-offset:2px;animation:pulseRing 1.5s infinite!important;position:relative;z-index:2}
+
+/* 最顶部：练习模式切换与岗位导航 */
+.sim-shell{max-width:1360px;margin:0 auto;padding:8px 12px 26px}
+.sim-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:#08111C;border:1px solid var(--border);border-radius:8px;padding:7px 12px;margin-bottom:8px}
+.sim-left,.sim-right{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sim-brand{font-weight:800;font-size:13px;color:var(--green);letter-spacing:.4px;margin-right:4px}
+.role-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.role-tab{padding:5px 10px;font-size:12px;min-height:30px;border-radius:6px;background:#131B26;border:1px solid var(--border);color:var(--muted);position:relative}
+.role-tab.active{color:#06131C;font-weight:800;border-color:transparent}
+.role-tab.active.r1{background:var(--p1)}
+.role-tab.active.r2{background:var(--p2)}
+.role-tab.active.r3{background:var(--p3)}
+.role-tab.active.r4{background:var(--p4)}
+.role-tab .dot-need{display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF5E5E;margin-left:5px;box-shadow:0 0 6px #FF5E5E;vertical-align:middle}
+.sim-net{font-size:12px;color:var(--gold);padding:2px 8px;background:var(--warn-bg);border:1px solid #5E4620;border-radius:4px}
+
+/* 顶部演练教练引导条（可折叠/可盲练） */
+.coach-bar{background:linear-gradient(90deg,#102338 0%,#132030 60%,#161B24 100%);border:1px solid #2A4A6B;border-left:4px solid var(--green);border-radius:8px;padding:10px 14px;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.coach-main{flex:1;min-width:240px}
+.coach-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+.coach-pill{font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px;background:var(--ok-bg);color:var(--green);border:1px solid #1F5B42}
+.coach-step{font-size:15px;font-weight:700;color:#F3F8FF}
+.coach-hint{font-size:12px;color:#B5C8DC;margin-top:2px}
+.coach-say{font-size:12px;color:var(--gold);margin-top:4px;background:#1C1912;border:1px solid #4A3A1A;border-radius:5px;padding:4px 8px;display:inline-block}
+.coach-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:170px}
+.coach-prog{width:170px;height:6px;background:#223244;border-radius:4px;overflow:hidden}
+.coach-prog>div{height:100%;background:linear-gradient(90deg,#2EC486,#5CA8FF);transition:width .25s}
+.coach-acts{display:flex;gap:6px;flex-wrap:wrap}
+
+/* 复刻电脑端 guard.py 顶部 F8 联机监控条 */
+.guard-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:#081422;border:1px solid #1B314A;border-bottom:none;border-radius:8px 8px 0 0;padding:5px 12px;font-size:12px}
+.guard-left{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.guard-state{font-weight:800}
+.guard-peers{color:#A7C0D6;font-family:var(--mono);font-size:12px}
+
+/* 复刻电脑端 HMI 窗口外壳 */
+.hmi-win{background:var(--bg);border:1px solid var(--border-hi);border-radius:0 0 8px 8px;padding:10px 12px 12px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+
+/* HeaderBar */
+.hmi-header{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:10px 12px}
+.hdr-row1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.hdr-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.role-badge{font-family:var(--mono);font-weight:800;font-size:14px;padding:3px 9px;border-radius:4px;color:#08141E}
+.hdr-h1{font-size:18px;font-weight:800;letter-spacing:.3px}
+.hdr-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag-order{font-size:12px;color:var(--muted)}
+.tag-order b{color:var(--gold);font-family:var(--mono);font-size:14px}
+.badge-batch{background:var(--ok-bg);color:var(--green);border:1px solid #1E5C42;padding:3px 9px;border-radius:4px;font-weight:700;font-size:12px;font-family:var(--mono)}
+.badge-route{padding:3px 9px;border-radius:4px;font-weight:700;font-size:12px;border:1px solid}
+.badge-route.warn{background:var(--warn-bg);color:var(--gold);border-color:#70562C}
+.badge-route.ok{background:var(--ok-bg);color:var(--green);border-color:#1E5C42}
+.hdr-clock{text-align:right;font-family:var(--mono);line-height:1.2}
+.hdr-clock .t{font-size:16px;font-weight:700}
+.hdr-clock .d{font-size:11px;color:var(--dim)}
+
+.hdr-lamps{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
+.lamps-wrap{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.lamp{display:inline-flex;align-items:center;gap:6px;background:var(--bg-deep);border:1px solid var(--border);border-radius:4px;padding:4px 9px;font-size:12px}
+.lamp .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.lamp.ok .dot{background:var(--green);box-shadow:0 0 6px var(--green)}
+.lamp.warn .dot{background:var(--amber);box-shadow:0 0 6px var(--amber)}
+.lamp.bad .dot{background:var(--red)}
+.lamp.idle .dot{background:var(--dim)}
+.lamp b{color:var(--text);font-weight:700}
+.lamp span{color:var(--muted);font-size:11px}
+
+.diag-strip{margin-top:8px;border-radius:4px;padding:5px 10px;font-size:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-left:4px solid}
+.diag-strip.ok{background:var(--ok-bg);border-color:var(--green);color:#B8F2D7}
+.diag-strip.warn{background:var(--warn-bg);border-color:var(--amber);color:#F7D59C}
+.diag-strip.bad{background:var(--bad-bg);border-color:var(--red);color:#F7B4B4}
+.diag-strip b{font-weight:800}
+
+/* 5-step SOP Stepper */
+.stepper{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:8px 12px;margin-top:8px}
+.steps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:relative}
+.step-item{text-align:center;position:relative}
+.step-num{width:24px;height:24px;line-height:22px;border-radius:50%;margin:0 auto 4px;font-size:11px;font-weight:800;font-family:var(--mono);border:1px solid var(--border-hi);background:var(--bg-deep);color:var(--muted)}
+.step-item.done .step-num{background:var(--green);border-color:var(--green);color:#042018}
+.step-item.cur .step-num{background:var(--gold-bg);border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 2px rgba(226,178,94,.25)}
+.step-name{font-size:12px;color:var(--muted);font-weight:600}
+.step-item.done .step-name{color:#C8E7DA}
+.step-item.cur .step-name{color:var(--gold);font-weight:800}
+.step-sub{font-size:10px;color:var(--dim)}
+.step-item.done .step-sub{color:var(--green)}
+.step-item.cur .step-sub{color:var(--gold)}
+.stepper-foot{margin-top:6px;padding-top:5px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px}
+.stepper-foot b{color:var(--gold)}
+
+/* KPI 3 列 */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.kpi-card{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:8px 12px}
+.kpi-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.kpi-title{font-size:12px;font-weight:700;color:var(--text)}
+.kpi-val{font-family:var(--mono);font-size:20px;font-weight:800}
+.kpi-val.ok{color:var(--green)}
+.kpi-val.warn{color:var(--gold)}
+.kpi-val.bad{color:var(--red)}
+.kpi-val.idle{color:var(--muted)}
+.kpi-sub{font-size:11px;color:var(--dim);margin-top:2px;display:flex;justify-content:space-between;gap:6px}
+
+/* 工单签收条 & P3 联锁条 */
+.sign-bar{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:6px 10px;margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.sign-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sign-chip{font-family:var(--mono);font-size:13px;font-weight:800;padding:5px 12px;border-radius:5px;border:1px solid var(--border-hi);background:#1B2635}
+.sign-chip.ok{color:var(--green);border-color:#266C50;background:var(--ok-bg)}
+.sign-chip.warn{color:var(--gold);border-color:#70562C;background:var(--warn-bg)}
+.sign-note{font-size:11px;color:var(--dim)}
+
+.lock-banner{background:var(--bad-bg);border:1px solid #8A3333;border-left:4px solid var(--red);border-radius:6px;padding:8px 12px;margin-top:8px;color:#F8BDBD;font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+
+/* 主工作区：桌面双栏（左 55% 控制，右 45% 实时生产台账），手机自动单栏 */
+.workspace{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(360px,.98fr);gap:10px;margin-top:8px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:11px 12px;margin-bottom:8px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.card-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.card-accent{width:3px;height:15px;border-radius:2px;display:inline-block}
+.card-sub{font-size:11px;color:var(--dim)}
+
+/* 表单与按钮组 */
+.form-row{display:grid;grid-template-columns:1.4fr .9fr 1fr;gap:8px;margin-bottom:9px}
+.field label{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:3px}
+.field input,.field select{width:100%}
+.btn-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+.reason-bar{background:var(--bg-deep);border:1px solid var(--border);border-radius:5px;padding:6px 10px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}
+.reason-bar.ok{color:var(--green)}
+.reason-bar.warn{color:var(--amber)}
+.reason-bar.bad{color:var(--red)}
+.wps-box{background:var(--bg-deep);border:1px solid var(--border);border-radius:5px;padding:7px 10px;margin-top:8px;font-size:11px}
+.wps-box .t{color:var(--gold);font-weight:800;margin-bottom:3px}
+.wps-box code{font-family:var(--mono);color:#A8BDD4;word-break:break-all}
+
+/* InfoCell 网格 */
+.kv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.kv-grid.c4{grid-template-columns:repeat(4,1fr)}
+.kv{background:var(--panel-2);border:1px solid var(--border);border-radius:5px;padding:7px 9px}
+.kv .k{font-size:11px;color:var(--dim);font-weight:700}
+.kv .v{font-size:14px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kv .v.ok{color:var(--green)}
+.kv .v.warn{color:var(--gold)}
+.kv .v.bad{color:var(--red)}
+.kv .v.idle{color:var(--muted)}
+.kv .d{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* 实时生产台账 */
+.ledger-table{width:100%;border-collapse:collapse;font-size:12px;font-family:var(--mono)}
+.ledger-table th{background:var(--bg-deep);color:var(--muted);font-family:var(--ui);font-weight:700;padding:6px 5px;border-bottom:1px solid var(--border-hi);text-align:left;white-space:nowrap}
+.ledger-table td{padding:7px 5px;border-bottom:1px solid #1E2735;cursor:pointer}
+.ledger-table tr.row-ok{background:rgba(46,196,134,.11);color:#BFF5DF}
+.ledger-table tr.row-iso{background:rgba(92,168,255,.12);color:#C7E2FF}
+.ledger-table tr.row-warn{background:rgba(227,155,67,.13);color:#FBE0B5}
+.ledger-table tr.row-bad{background:rgba(230,92,92,.14);color:#FCC6C6}
+.ledger-table tbody tr:hover{filter:brightness(1.2)}
+.ledger-empty{text-align:center;padding:24px 8px;color:var(--dim);font-family:var(--ui)}
+
+/* 底部系统诊断告警条 */
+.alarm-bar{background:#131820;border:1px solid var(--border);border-radius:6px;padding:7px 11px;margin-top:8px;font-size:12px}
+.alarm-bar.has-warn{background:#211316;border-color:#7A3237}
+.alarm-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.alarm-title{font-weight:800;color:var(--text)}
+.alarm-badge{font-size:11px;font-weight:800;padding:1px 7px;border-radius:4px;background:var(--ok-bg);color:var(--green)}
+.alarm-bar.has-warn .alarm-badge{background:#7A282D;color:#FFD6D6}
+.alarm-logs{font-family:var(--mono);font-size:11px;color:#93A7BE;max-height:76px;overflow:auto}
+.alarm-logs .a-warn{color:#F5C878}
+.alarm-logs .a-bad{color:#F29B9B}
+.alarm-logs .a-ok{color:#7CE3BA}
+
+/* P4 边云缓冲三卡与流向条（复刻 cards-paused.png） */
+.buf-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.buf-tile{background:#0F1824;border:1px solid var(--border);border-radius:6px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center}
+.buf-tile .bt-l .bt-name{font-size:12px;font-weight:700;color:var(--text)}
+.buf-tile .bt-l .bt-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.buf-tile .bt-num{font-family:var(--mono);font-size:26px;font-weight:800}
+.flow-strip{background:#0D1520;border:1px solid var(--border);border-radius:6px;padding:7px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:11px;margin-bottom:8px}
+.flow-node{padding:3px 8px;border-radius:4px;font-weight:700;border:1px solid var(--border)}
+.flow-node.ok{background:var(--ok-bg);color:var(--green);border-color:#1F6146}
+.flow-node.warn{background:var(--warn-bg);color:var(--amber);border-color:#7A5724}
+.flow-node.idle{background:var(--bg-deep);color:var(--dim)}
+.flow-arr{color:var(--dim)}
+.buf-banner{border-radius:5px;padding:7px 10px;font-size:12px;font-weight:700;border:1px solid;margin-bottom:8px}
+.buf-banner.ok{background:var(--ok-bg);color:#A8F0D2;border-color:#1F6146}
+.buf-banner.amber{background:var(--warn-bg);color:#F8D293;border-color:#7A5724}
+.buf-banner.bad{background:var(--bad-bg);color:#F7B4B4;border-color:#7A2B2B}
+.buf-log{background:var(--bg-deep);border:1px solid var(--border);border-radius:5px;padding:6px 9px;font-family:var(--mono);font-size:11px;color:#8FDDC0;max-height:84px;overflow:auto}
+
+/* P2 视觉赛台 + 8787 设备台 */
+.p2-shell{background:#0A101B;border:1px solid #20344D;border-radius:6px;padding:10px}
+.p2-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid #1C2E45;margin-bottom:8px}
+.p2-brand{font-size:16px;font-weight:800;color:#EDF4FC}
+.p2-brand span{color:#56E1BF;font-size:13px;font-weight:700;margin-left:6px}
+.p2-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.p2-tab{background:#182A40;border:1px solid #2C486B;color:#C4D8EE;padding:5px 12px;font-size:12px}
+.p2-tab.active{background:#56E1BF;color:#081620;border-color:#56E1BF;font-weight:800}
+.p2-grid{display:grid;grid-template-columns:minmax(0,1.45fr) 295px;gap:10px;align-items:start}
+.p2-stage{background:#131F30;border:1px solid #223752;border-radius:6px;padding:9px}
+.p2-side{background:#131F30;border:1px solid #223752;border-radius:6px;padding:10px}
+.p2-canvas-wrap{background:#060B12;border:1px solid #1C2F47;border-radius:6px;overflow:hidden;margin:8px 0}
+.p2-clock{font-family:var(--mono);font-size:28px;font-weight:800;color:#56E1BF;line-height:1.1}
+.p2-log{background:#0A101B;border:1px solid #1E324B;border-radius:5px;padding:6px 8px;height:96px;overflow:auto;font-family:var(--mono);font-size:12px;color:#DCEBFA;margin:6px 0}
+
+/* 8787 单板操作台 */
+.u4-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.u4-card{background:#131F30;border:1px solid #263E5C;border-radius:6px;padding:10px}
+.u4-card h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;justify-content:space-between}
+.u4-card h3 em{font-style:normal;font-family:var(--mono);color:#56E1BF;margin-right:6px}
+.u4-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}
+.u4-m{background:#0A101B;border:1px solid #1E3148;border-radius:4px;padding:5px;text-align:center}
+.u4-m span{display:block;font-size:10px;color:#8CA6C2}
+.u4-m strong{font-family:var(--mono);font-size:13px;color:#EDF4FC}
+
+/* 代码编辑器（P2 手写代码 & P3 F5 路由审计台） */
+.code-box{background:#09111C;border:1px solid var(--border-hi);border-radius:6px;padding:10px;font-family:var(--mono)}
+.code-area{width:100%;min-height:135px;background:#070C14;color:#E6F4FF;border:1px solid #2C415C;border-radius:5px;padding:10px;font-family:var(--mono);font-size:13px;line-height:1.65;resize:vertical}
+.audit-pills{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.audit-pill{padding:4px 10px;border-radius:5px;font-size:12px;font-weight:700;background:var(--bg-deep);border:1px solid var(--border);color:var(--muted)}
+.audit-pill.ok{background:var(--ok-bg);color:var(--green);border-color:#266C50}
+.audit-pill.bad{background:var(--bad-bg);color:var(--red);border-color:#7A2B2B}
+
+/* 弹窗（工单签收 / F5 编程 / 接单大屏 / 孪生 / SQL 只读查账 / 追溯卡 / F8 监控 / 联机自检 / 联排） */
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--border-hi);border-radius:10px;padding:0;width:min(95vw,760px);max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.75)}
+dialog.narrow{width:min(94vw,460px)}
+dialog.wide{width:min(96vw,920px)}
+dialog::backdrop{background:rgba(5,9,15,.78);backdrop-filter:blur(2px)}
+.dlg-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:var(--panel-2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.dlg-hd h2{margin:0;font-size:16px;font-weight:800}
+.dlg-bd{padding:14px 16px}
+.dlg-ft{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:10px 16px;background:var(--bg-deep);border-top:1px solid var(--border)}
+
+/* 接单大屏 5 段流转条 */
+.order-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.of-step{padding:8px 6px;border-radius:6px;text-align:center;font-size:12px;font-weight:700;background:var(--bg-deep);border:1px solid var(--border);color:var(--dim)}
+.of-step.done{background:var(--ok-bg);color:var(--green);border-color:#1F6146}
+.of-step.cur{background:var(--warn-bg);color:var(--gold);border-color:#7A5724}
+
+/* SQL 只读终端 */
+.sql-term{background:#060A0F;border:1px solid #26394E;border-radius:6px;padding:12px;font-family:var(--mono);font-size:12px;color:#9CF2C7;white-space:pre-wrap;overflow-x:auto;line-height:1.55}
+.sql-out{background:#0A111A;border:1px solid #233447;border-radius:6px;padding:10px;font-family:var(--mono);font-size:12px;margin-top:8px;overflow-x:auto}
+
+/* 全链路追溯卡时间轴 */
+.trace-tl{border-left:2px solid #2A4663;margin-left:14px;padding-left:16px}
+.trace-node{position:relative;background:var(--panel-2);border:1px solid var(--border);border-radius:6px;padding:10px 12px;margin-bottom:10px}
+.trace-node::before{content:attr(data-idx);position:absolute;left:-27px;top:10px;width:20px;height:20px;border-radius:50%;background:var(--ok-bg);border:2px solid var(--green);color:var(--green);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.trace-node.miss::before{background:var(--bg-deep);border-color:var(--dim);color:var(--dim)}
+.sha-box{background:var(--bg-deep);border:1px solid #245B44;border-radius:6px;padding:9px 11px;font-family:var(--mono);font-size:12px;word-break:break-all;color:#7CE3BA}
+
+/* Toast & Footer */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1A2D42;color:#F0F7FF;border:1px solid #4A9EFF;border-radius:8px;padding:10px 16px;font-weight:600;z-index:99;max-width:92vw;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.sim-footer{text-align:center;color:var(--dim);font-size:12px;margin-top:14px}
+.sim-footer summary{cursor:pointer;color:var(--muted);font-weight:700}
+
+/* 响应式：手机和平板 */
+@media(max-width:980px){
+  .workspace,.p2-grid{grid-template-columns:1fr}
+  .u4-grid{grid-template-columns:1fr}
+  .kpi-grid,.buf-tiles{grid-template-columns:1fr}
+  .kv-grid.c4{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .sim-shell{padding:6px 6px 24px}
+  .steps-grid,.order-flow{grid-template-columns:repeat(5,1fr);gap:3px}
+  .step-name,.of-step{font-size:10px}
+  .form-row{grid-template-columns:1fr}
+  .hdr-h1{font-size:15px}
+  .coach-right{align-items:flex-start;width:100%}
+  .coach-prog{width:100%}
+}
 </style>
-<main>
-<header><div><h1>智分溯源</h1><small>WX017　/　四岗模拟训练</small></div><button onclick="rooms.showModal()">多人联排 ↗</button></header>
-<div id="network"></div>
-<div class="row"><select id="mode" aria-label="练习模式"><option value="0">单人 · 跟随全流程</option><option value="2">只练 2 号 · 视觉</option><option value="1">只练 1 号 · 验收</option><option value="3">只练 3 号 · 派工</option><option value="4">只练 4 号 · 孪生</option></select><button onclick="restart()">重新演练</button></div>
-<div id="app"></div>
-<details><summary>2 号手写代码练习 · 四项</summary><p class="sub">填入缺失表达式，手机按参考写法对照，不运行 Python。正式程序仍需 F5 校验。</p><div id="quiz"></div><button onclick="check()">校验答案</button> <span id="score"></span><details><summary>查看完整写法</summary><pre id="solution"></pre></details></details>
-<details><summary>操作顺序与练习说明</summary><p>单人跟随会自动换岗。选「只练」时，点代演让队友完成中间步骤。多人请先进入同一房间，再各自选岗。练习将签收固定为 1、2、4 号依次进行，现场可以分别签收。</p><p>使用脚本样件和虚拟读数。M3 是人工隔离情景，你的三分类实时模型不包含 M3。设备动作仅用于熟悉按钮，真实方向、速度和启停条件以现场核验为准。</p><p>首次联网完整打开后，等底部显示离线可用，再用飞行模式刷新验证。浏览器清除缓存后需重新联网。</p><ol id="list"></ol></details>
-<footer>纯模拟 · 无摄像头权限 · 不连接实机<br><span id="cache"></span></footer>
-</main>
-<dialog id="rooms"><div class="row"><h2>多人联排</h2><button onclick="rooms.close()">关闭</button></div><p>一人建房，其他人输入相同房间号。每人选自己的岗位，按提示轮流操作。</p><p class="hint">公共 MQTT 测试服务只传随机房间号、岗位和模拟进度。房间无身份验证，请勿输入个人信息。所有人离线后房间可能失效。</p><button class="go" onclick="join(randomId())">创建新房间</button><div class="room"><input id="code" placeholder="8 位房间号" maxlength="8" autocomplete="off"><button onclick="join(code.value)">加入</button></div><div id="share"></div><button onclick="leave()">退出联排，回到单人</button></dialog>
-<aside id="toast" hidden></aside>
+</head>
+<body>
+<div class="sim-shell">
+  <!-- 顶部演练控制条 -->
+  <div class="sim-bar">
+    <div class="sim-left">
+      <span class="sim-brand">◆ WX017 1:1 仿真训练台</span>
+      <select id="modeSel" aria-label="练习模式" style="min-height:30px;padding:3px 8px;font-size:12px">
+        <option value="0">单人 · 跟随全流程</option>
+        <option value="1">只练 1 号 · 来料验收</option>
+        <option value="2">只练 2 号 · 视觉设备</option>
+        <option value="3">只练 3 号 · 派工采集</option>
+        <option value="4">只练 4 号 · 孪生续传</option>
+      </select>
+      <div class="role-tabs" id="roleTabs"></div>
+    </div>
+    <div class="sim-right">
+      <span id="netBadge" class="sim-net" hidden></span>
+      <button class="btn-sm btn-ghost" id="btnGuideToggle" onclick="toggleGuide()">引导: 开</button>
+      <button class="btn-sm btn-ghost" onclick="openRooms()">多人联排 ↗</button>
+      <button class="btn-sm btn-ghost" onclick="restartPractice()">重新演练</button>
+    </div>
+  </div>
+
+  <!-- 顶部教练步骤引导（可在盲练模式下关闭） -->
+  <div id="coachMount"></div>
+
+  <!-- 1:1 电脑端 guard.py 联机监控条 + HMI 窗口 -->
+  <div id="appMount"></div>
+
+  <!-- 底部折叠：完整流程表与离线状态 -->
+  <div class="sim-footer">
+    <details style="text-align:left;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin-bottom:10px">
+      <summary>完整 46 步赛场 SOP 核对清单（点击展开）</summary>
+      <p style="font-size:12px;color:var(--muted);margin:6px 0">与桌面 WX017 正式比赛包完全一致：3 号先按 F5 通过边缘路由审计 → N 调单 / Enter 派工 → 三岗签收 → 4 号开孪生与云同步 → 2 号开实时相机与 8787 连接 → S01 (M4×20, 4/0) → 暂停云同步 → S02 (M3 隔离未投料, 3/3) → S03 (M5×28 断云分拣, 4/4) → 4 号只读 SQL 查账 → 恢复续传归零 → 1 号复制三件到 WPS 核差 → 3 号 Shift+R 结单归档。</p>
+      <ol id="stepListOl" style="font-size:12px;color:#B8C9DC;padding-left:20px;columns:2;column-gap:24px"></ol>
+    </details>
+    <div>纯浏览器 1:1 仿真练习 · 零实机风险 · 与电脑版 WX017 界面/按钮/联锁同步 · <span id="cacheStatus">检查离线缓存…</span></div>
+  </div>
+</div>
+
+<!-- 弹窗 1：生产工单签收卡（复刻 task_card.py） -->
+<dialog id="dlgSign" class="narrow">
+  <div class="dlg-hd"><h2>生产工单签收 · WX017</h2><button class="btn-sm" onclick="$('dlgSign').close()">关闭</button></div>
+  <div class="dlg-bd" id="dlgSignBody"></div>
+</dialog>
+
+<!-- 弹窗 2：3 号 边缘路由逻辑组态与审计台（复刻 live_skills.py） -->
+<dialog id="dlgRoute" class="wide">
+  <div class="dlg-hd"><h2>边缘路由逻辑组态与审计台 · F5</h2><button class="btn-sm" onclick="$('dlgRoute').close()">关闭</button></div>
+  <div class="dlg-bd" id="dlgRouteBody"></div>
+</dialog>
+
+<!-- 弹窗 3：3 号 接单大屏（复刻 order.html） -->
+<dialog id="dlgOrder" class="wide">
+  <div class="dlg-hd"><h2>3 号接单大屏 · WX017 调度控制台</h2><button class="btn-sm" onclick="$('dlgOrder').close()">关闭</button></div>
+  <div class="dlg-bd" id="dlgOrderBody"></div>
+</dialog>
+
+<!-- 弹窗 4：4 号 工位数字孪生（复刻 twin/工位孪生.html） -->
+<dialog id="dlgTwin" class="wide">
+  <div class="dlg-hd"><h2>4 号工位数字孪生 · 边缘产线实时映射</h2><button class="btn-sm" onclick="$('dlgTwin').close()">关闭</button></div>
+  <div class="dlg-bd" id="dlgTwinBody"></div>
+</dialog>
+
+<!-- 弹窗 5：4 号 只读查账终端 SQL（复刻 tools/access/assist.py） -->
+<dialog id="dlgSql" class="wide">
+  <div class="dlg-hd"><h2>4 号只读查账终端 · READ-ONLY SQLite Audit</h2><button class="btn-sm" onclick="$('dlgSql').close()">关闭</button></div>
+  <div class="dlg-bd" id="dlgSqlBody"></div>
+</dialog>
+
+<!-- 弹窗 6：1 号 WPS 核差对照表 -->
+<dialog id="dlgWps" class="wide">
+  <div class="dlg-hd"><h2>WPS 三件逐件核差对照 · WX017 / B01</h2><button class="btn-sm" onclick="$('dlgWps').close()">关闭</button></div>
+  <div class="dlg-bd" id="dlgWpsBody"></div>
+</dialog>
+
+<!-- 弹窗 7：全链路工艺履历卡（复刻 trace_card.py） -->
+<dialog id="dlgTrace" class="wide">
+  <div class="dlg-hd"><h2>全链路工艺履历卡 · 一物一码质量追溯</h2><button class="btn-sm" onclick="$('dlgTrace').close()">关闭</button></div>
+  <div class="dlg-bd" id="dlgTraceBody"></div>
+</dialog>
+
+<!-- 弹窗 8：F8 联机监控（复刻 guard.py） -->
+<dialog id="dlgGuard" class="wide">
+  <div class="dlg-hd"><h2>智分溯源 / 联机监控 (F8)</h2><button class="btn-sm" onclick="$('dlgGuard').close()">关闭</button></div>
+  <div class="dlg-bd" id="dlgGuardBody"></div>
+</dialog>
+
+<!-- 弹窗 9：端到端联机自检（复刻 selfcheck.py） -->
+<dialog id="dlgSelfcheck" class="narrow">
+  <div class="dlg-hd"><h2>端到端联机自检 · L0~L6</h2><button class="btn-sm" onclick="$('dlgSelfcheck').close()">关闭</button></div>
+  <div class="dlg-bd" id="dlgSelfcheckBody"></div>
+</dialog>
+
+<!-- 弹窗 10：多人联排房间 -->
+<dialog id="dlgRooms" class="narrow">
+  <div class="dlg-hd"><h2>多人联排 · MQTT 房间同步</h2><button class="btn-sm" onclick="$('dlgRooms').close()">关闭</button></div>
+  <div class="dlg-bd">
+    <p style="margin:0 0 10px;color:var(--muted);font-size:13px">一人建房，其他队友输入相同 8 位房间号，每人选自己的岗位按真实比赛节奏协同演练。</p>
+    <div class="buf-banner amber" style="font-weight:500">公共 MQTT 测试通道仅同步房间号、岗位和模拟步数，请勿输入真实密码或个人信息。</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn-green" onclick="joinRoom(randomId())">创建新联排房间</button>
+      <div style="display:flex;gap:6px">
+        <input type="text" id="roomCodeIn" placeholder="输入 8 位房间号" maxlength="8" autocomplete="off" style="flex:1;text-transform:uppercase;font-family:var(--mono)">
+        <button class="btn-primary" onclick="joinRoom($('roomCodeIn').value)">加入房间</button>
+      </div>
+      <div id="roomShareBox" style="font-size:13px"></div>
+      <button class="btn-ghost" onclick="leaveRoom()">退出联排，回到单人练习</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" hidden></div>
+
 <script>
-const $=id=>document.getElementById(id), app=$('app'),mode=$('mode'),rooms=$('rooms'),code=$('code');
-const roles=['','测量验收','视觉设备','派工采集','孪生续传'],samples=['M4 × 20 mm','M3 · 订单外','M5 × 28 mm'],steps=[];
-let part=-1;
-function add(r,a,h,s='',event='',tab=''){steps.push({r,a,h,s,event,tab,part})}
-add(3,'调出订单 WX017','核对维修配料订单，准备本轮批次 B01。','收到维修配料任务，我先核对订单。')
-add(3,'接单并派工','向 1、2、4 号发送任务，等待三个回执。','本批次 B01 已派发，请各岗确认。')
-for(let r of [1,2,4])add(r,'确认收到任务','核对 WX017 和 B01。签收后还要等 1 号逐件开单。',r+' 号已收到本批任务。')
-add(4,'打开工位孪生','检查入料口、传送带、相机和双滚筒。','我负责观察实机状态和云端记录。')
-add(4,'开启云同步','核对本地起始记录和待传数均为零。','同步已开启，等待首件。','online')
-add(2,'实时相机','切到检测画面，使用本练习的模拟相机。','视觉检测就绪，请 1 号开单。','camera','视觉台')
-add(2,'连接','在设备台核对模拟 U4，再连接。连接不会启动。','','connected','设备台')
-for(part=0;part<3;part++){
- let id='S0'+(part+1),iso=part===1,sp=samples[part];
- if(iso)add(4,'暂停云同步','先确认首件四条记录已收到回执。只暂停模拟云同步，手机保持联网。','本地继续记录，云端暂停接收。','pause')
- add(1,'卡尺测量','取 '+id+'，查看模拟卡尺读数。',id+' 的卡尺基准为 '+sp+'。','measure')
- add(1,'按卡尺基准开单','核对 B01/'+id+'/1，选择对应规格。','请 2 号复核 '+id+'。','job')
- add(2,'清空视野','核对件号，保持空场五帧，解除上一件的锁定。','当前件号为 '+id+'。','clear','视觉台')
- if(!iso){
- add(2,'正转','演练预设输送方向已核对。只启动模拟传送带，不用三路联启。','','belt','设备台')
- add(2,'点动','模拟单件上料，观察检测区。本练习点动后自动卸力。','','feed','设备台')
- add(2,'停止电机','模拟件到达检测区，先停带复核，滚筒保持停止。','','halt','设备台')
- }
- add(2,iso?'模拟异常件复核':'查看稳定识别','练习中点此模拟识别回执。电脑实时版符合条件会自动上报。'+(iso?' M3 按脚本人工复核，保持停机。':''),iso?'实物复核为 M3，本件隔离，不投入滚筒。':'视觉读数为 '+sp+'，与卡尺一致，请 3 号确认空闲。','vision','视觉台')
- if(!iso){
- add(3,'确认已等到空闲','核对当前试次，确认分拣设备空闲，准备采样。','本件已等到空闲，请 2 号分拣。','idle')
- add(2,'启动 / 调速','在 01 出料滚筒区启动模拟双滚筒。','已核对规格和长度，开始模拟分拣。','roller','设备台')
- add(2,'正转','传送带将已复核的单件送往双滚筒。','','transport','设备台')
- add(3,'核对设备采样','查看滚筒 PWM 和编码器模拟读数，关联到本件。','已记录本件的设备运行数据。','machine')
- add(2,'全部停止','样件已到模拟收集盒。停止传送带和滚筒，核对停稳。','设备已停，请 1 号确认落点。','stop','设备台')
- }
- add(1,'确认实收并结单',iso?'选择未投料，不计入交付。':'核对实物落点，选择对应的盒位。',iso?'S02 已隔离，不计入交付。':id+' 实物与盒位一致。','result')
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ── 常量：与电脑版 prompts.py / records.py 100% 一致 ─────────────────────────
+const ORDER_ID='WX017', BATCH_ID='B01';
+const ROLE_META={
+  1:{code:'P1',short:'来料验收',title:'1 号 · 来料卡尺建单与落点复核',color:'var(--p1)',cls:'r1',task:'清点周转盒，依次编号 S01–S03。卡尺实测后逐件开单，未用件单独存放。'},
+  2:{code:'P2',short:'视觉设备',title:'2 号 · YOLO 视觉复核与实机操作',color:'var(--p2)',cls:'r2',task:'补写 verify 和 trigger。核对件号，清空检测区后逐件复核规格与长度。'},
+  3:{code:'P3',short:'派工采集',title:'3 号 · MQTT 调度派工与 U4 采集',color:'var(--p3)',cls:'r3',task:'F5 通过路由审计，调单派工 WX017，收齐 3/3 回执并采集 U4 遥测。'},
+  4:{code:'P4',short:'孪生续传',title:'4 号 · 数字孪生与边云续传',color:'var(--p4)',cls:'r4',task:'打开工位孪生，按批次核对试次、待上传和云端记录。'}
+};
+const HMI_STEPS={
+  1:['接收派工确认','来料量测建单','等待视觉与分拣','实物落点结单','导出核差表'],
+  3:['链路与 U4 就绪','路由代码审计(F5)','接单派工与签收(3/3)','设备参数采集','归档收单'],
+  4:['孪生与云端建连','接收任务与记基线','断云容灾切换','只读台账审计','断点续传核验']
+};
+const HMI_HINTS={
+  1:['核对工单 WX017、本批批次与四岗派工链路','按卡尺基准开单；只录入实测规格与编号','等待 2 号视觉复核与 3 号回执，勿重复开单','以实物为准确认落点，异常件隔离待核','复制三件至 WPS，核对 COUNTIFS 与差值公式'],
+  3:['确认 TLS 8883 / Edge 心跳 / U4 采集就绪','F5 本地 AST 安全审计与 3/3 路由沙箱自测','N 调单、Enter 派工，收齐 p1/p2/p4 三岗签收','U4 仅采集：占空比、编码器脉冲、机械落点','本批全部结单后归档，恢复续传并清零待传'],
+  4:['打开 3D 孪生，确认本地 SQLite 与云端 18790 通道','接收 WX017 派工并记录断云前的基线数量','暂停云同步，确认数据驻留边缘缓冲池且零丢失','只读 SQL 查账：4/0、3/3、4/4，不改写 events','恢复续传，核对补传回执、边云一致与 WPS 核差']
+};
+const SAMPLES=[
+  {id:'S01',ticket:'B01/S01/1',spec:'M4',label:'M4 × 20 mm',caliper:'20.04 mm',vSpec:'M4',vMm:20.12,conf:0.964,duty:42,pps:118,result:'M4 盒',iso:false},
+  {id:'S02',ticket:'B01/S02/1',spec:'M3',label:'M3 · 订单外',caliper:'16.02 mm (订单外)',vSpec:'M3',vMm:16.08,conf:0.921,duty:null,pps:null,result:'未投料',iso:true},
+  {id:'S03',ticket:'B01/S03/1',spec:'M5',label:'M5 × 28 mm',caliper:'28.05 mm',vSpec:'M5',vMm:28.08,conf:0.958,duty:44,pps:124,result:'M5 盒',iso:false}
+];
+
+// ── 完整 46 步赛场 SOP 编排 ─────────────────────────────────────────────────
+const STEPS=[];
+let _part=-1;
+function addStep(r,a,h,s='',ev='',tab='',modal=''){STEPS.push({r,a,h,s,ev,tab,modal,part:_part})}
+
+addStep(3,'现场编程 · F5 审计','3 号处于 --write 联锁模式：点击「现场编程」，编写 publish 路由函数体并按 F5 通过 AST 审计解锁派工。','我先完成边缘路由代码审计并按 F5 解锁派工。','audit_f5','','route');
+addStep(3,'调出订单 WX017','点击「打开接单页」，在接单大屏按 N（或点击调单）调出维修配料订单 WX017 / B01。','收到维修配料任务，我先调单核对 WX017。','stage_order','','order');
+addStep(3,'接单并派工','在接单大屏按 Enter（或点击接单并派工），向 1、2、4 号发送任务并等待 3/3 回执。','本批次 B01 已派发，请 1、2、4 号确认签收。','dispatch','','order');
+addStep(1,'确认收到任务','点击「工单签收」打开签收卡，核对 WX017 与 B01 后点击「确认收到任务」。','1 号已收到本批任务，准备卡尺量测。','sign_p1','','sign');
+addStep(2,'确认收到任务','点击右侧「工单签收」打开签收卡，核对 WX017 与 B01 后点击「确认收到任务」。','2 号已收到本批任务。','sign_p2','视觉台','sign');
+addStep(4,'确认收到任务','点击「工单签收」打开签收卡，核对 WX017 与 B01 后点击「确认收到任务」。','4 号已收到本批任务，三岗签收齐备。','sign_p4','','sign');
+addStep(4,'打开工位孪生','点击「打开工位孪生」，检查入料口、传送带、检测区和双滚筒映射状态。','工位数字孪生已打开，开始实时监测。','open_twin','','twin');
+addStep(4,'开启云同步','点击「开始 / 暂停云同步」开启边云通道，核对起始本地记录 0、待传 0、云端 0。','云同步已开启，边云通道就绪。','sync_on');
+addStep(2,'实时相机','在视觉工作台点击「实时相机」，拉起树莓派 8080 实时检测画面。','视觉实时相机已就绪，请 1 号核验建单。','cam_on','视觉台');
+addStep(2,'连接','切到「设备台 · 8787」，核对模拟 U4 串口后点击「连接」（连接不会启动电机）。','8787 单板操作台已连接 U4，保持停机待命。','u4_conn','设备台');
+
+for(_part=0;_part<3;_part++){
+  const sm=SAMPLES[_part], iso=sm.iso;
+  if(iso){
+    addStep(4,'暂停云同步','先确认首件 S01 的 4 条记录已全部上传归零，点击「开始 / 暂停云同步」演练断云缓冲。','S01 已确认上云，现在暂停云同步，数据驻留边缘 SQLite 缓冲池。','sync_pause');
+  }
+  addStep(1,'卡尺测量','取出 '+sm.id+'，点击「卡尺测量」获取基准读数。',sm.id+' 卡尺实测为 '+sm.label+'。','measure');
+  addStep(1,'按卡尺基准开单','核对试次编号 '+sm.ticket+'，在「来料规格」选择 '+sm.spec+' 后点击「按卡尺基准开单」。','已按卡尺基准开单 '+sm.ticket+'，请 2 号复核。','job');
+  addStep(2,'清空视野','核对当前件号 '+sm.id+'，点击「清空视野 (5帧)」保持空带 5 帧解除上一件锁定。','视觉检测区已清场 5 帧，准备接收 '+sm.id+'。','clear','视觉台');
+  if(!iso){
+    addStep(2,'正转','切到「设备台 · 8787」，在 03 传送带电机区点击「正转」（仅启传送带）。','启动传送带正转，准备单件上料。','belt_in','设备台');
+    addStep(2,'点动','在 02 入料舵机区点击「点动」，送出单件进入检测区（点动后自动卸力）。','点动入料完成。','feed_jog','设备台');
+    addStep(2,'停止电机','样件已到达相机检测区，点击「停止电机」停带复核，滚筒保持停止。','停带进入静态视觉复核。','belt_halt','设备台');
+  }
+  addStep(2,iso?'模拟异常件复核':'查看稳定识别',
+    iso?'S02 为订单外 M3 异型件：切回「视觉台」点击「模拟异常件复核」，保持停机隔离不投入滚筒。':'切回「视觉台」点击「查看稳定识别」，确认连续 3 帧稳定识别 '+sm.spec+' 并自动上报。',
+    iso?'视觉与实物复核为订单外 M3，本件隔离不投料！':'视觉稳定识别为 '+sm.label+'，置信度 '+(sm.conf*100).toFixed(1)+'%，与卡尺一致，请 3 号确认空闲。',
+    'vision','视觉台');
+  if(!iso){
+    addStep(3,'确认已等到空闲','核对当前在途试次 '+sm.ticket+'，在 U4 采集区点击「确认已等到空闲」，进入采样布防。','3 号已确认滚筒空闲布防，请 2 号开始分拣。','u4_idle');
+    addStep(2,'启动 / 调速','切到「设备台 · 8787」，在 01 出料滚筒区点击「启动 / 调速」启动双滚筒。','已核对规格与长度，启动出料滚筒。','roller_on','设备台');
+    addStep(2,'正转','在 03 传送带电机区点击「正转」，将已复核样件送入双滚筒分拣。','输送样件进入双滚筒分拣。','belt_out','设备台');
+    addStep(3,'核对设备采样','查看 3 号 U4 实时遥测（占空比 '+sm.duty+'% · 编码器 '+sm.pps+' 脉冲/s），点击「核对设备采样」入库。','已自动采集本件 PWM 与编码器脉冲数据并关联台账。','machine');
+    addStep(2,'全部停止','样件落入目标收集盒，在设备台顶栏点击「■ 全部停止」（或按 Esc）停稳设备。','设备已全部停稳，请 1 号复核实物落点。','all_stop','设备台');
+  }
+  addStep(1,'确认实收并结单',
+    iso?'在 1 号「实物落点结果」下拉选择「未投料」，点击「确认实收并结单」（不计入交付）。':'核对实物落点盒位，在「实物落点结果」下拉选择「'+sm.result+'」，点击「确认实收并结单」。',
+    iso?'S02 已隔离未投料，结单确认。':sm.id+' 实物落入 '+sm.result+'，与台账一致，已结单。',
+    'result');
 }
-part=-1;
-add(4,'只读查账','逐件核对记录数和待传数 4/0、3/3、4/4。','本地 11 条，云端确认 4 条，待传 7 条。','query')
-add(4,'恢复云同步','模拟补传七条记录，等待回执清零。','三件共 11 条，待传已清零。','resume')
-add(1,'逐件核差','核对实收两件、隔离一件。不要把未投料计入交付。','M4 和 M5 各一件，隔离一件。','audit')
-add(3,'结束派工','确认三个回执，三件均已结单，待传为零。','本批次演练结束。')
-const N=steps.length;
-let room='',client=null,online=false,timer,peers={},myid=randomId(),tab='视觉台',n=0,role=3;
-function randomId(){return Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()}
-function read(k){try{return localStorage.getItem('wx017v2'+k)||''}catch{return ''}}
-function save(k,v){try{localStorage.setItem('wx017v2'+k,v)}catch{}}
-function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2600)}
-function done(e,i){return steps.slice(0,n).some(x=>x.event===e&&(i===undefined||x.part===i))}
-function current(){return steps[n]||{r:0,part:-1,a:'已完成'}}
-function focusRole(){role=+mode.value||current().r||3;if(!room&&current().tab)tab=current().tab}
-function advance(to){n=to;save(room,n);if(!room)focusRole();render();send();window.scrollTo(0,0)}
-function act(k){if(k!==n||n>=N)return;if(room&&!online)return toast('等待联排连接恢复');if(current().r!==role)return toast('等当前岗位完成');const sel=$('choice');if(sel&&sel.value!==sel.dataset.ok)return toast('再核对卡尺、件号和实物去向');advance(n+1)}
-function skip(){let k=n;while(k<N&&steps[k].r!==+mode.value)k++;advance(k)}
-function restart(){if(room){rooms.showModal();return}if(confirm('从头开始本机练习？'))advance(0)}
-mode.onchange=()=>{save('mode',mode.value);focusRole();render()}
-function choose(r){role=r;if(!room&&+mode.value){mode.value=String(r);save('mode',r)}render();send()}
-function switchTab(t){tab=t;render()}
-function btn(label,fn,cls=''){return '<button class="'+cls+'" onclick="'+fn+'">'+label+'</button>'}
-function view(i){
-const active=i>=0&&done('job',i)&&!done('result',i),seen=active&&done('vision',i),moving=active&&done('transport',i)&&!done('stop',i),placed=active&&(done('feed',i)||seen);
-const x=moving?56:155;
-return `<svg viewBox="0 0 332 132" role="img" aria-label="模拟产线，右侧入料，左侧滚筒"><defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#24435c"/></pattern></defs><rect width="332" height="132" fill="#10273f"/><rect width="332" height="132" fill="url(#grid)"/><g fill="#c4d9ed" font-size="11" text-anchor="middle"><text x="51" y="23">双滚筒</text><text x="161" y="23">相机检测区</text><text x="287" y="23">入料口</text></g><rect x="90" y="45" width="226" height="48" rx="15" fill="#496783"/><path d="M101 69H307" stroke="#96b2c6" stroke-width="30" stroke-dasharray="3 11"/><g stroke="#90b3ce" stroke-width="15" stroke-linecap="round"><path d="M21 53H75M21 85H75"/></g><rect x="116" y="34" width="92" height="68" rx="6" fill="#43e4bd17" stroke="#50e9c2" stroke-dasharray="5 3"/>${placed?'<g transform="translate('+x+',68) rotate(-14)" fill="#f4ce82" stroke="#543a22"><rect x="-14" y="-5" width="39" height="10"/><rect x="-20" y="-10" width="8" height="20"/><path d="M-6 -5l-3 10M1 -5l-3 10M8 -5l-3 10M15 -5l-3 10M22 -5l-3 10"/></g>':''}<text x="165" y="121" fill="#65efcf" text-anchor="middle" font-size="12">${seen?samples[i]:active?(done('clear',i)?(placed?'模拟件已到位':'等单件'):'请清场'):'等开单'} </text></svg>`
+_part=-1;
+addStep(4,'只读查账','点击「只读查账终端 (SQL)」，执行标准只读 SQL 核对 S01(4/0)、S02(3/3)、S03(4/4)。','只读查账确认：本地 11 条，S01 4/0、S02 3/3、S03 4/4，断云零丢失。','sql_audit','','sql');
+addStep(4,'恢复云同步','点击「开始 / 暂停云同步」恢复云端补传，核对 7 条待传自动清零、日志显示边云一致。','恢复云同步，自动续传确认 7 条，待传归零，边云完全一致。','sync_resume');
+addStep(1,'复制三件到 WPS','点击「复制三件到 WPS」，在核差对照表核对 COUNTIFS 与 D2=B2-C2 差值为 0。','三件记录已复制到 WPS 核差，M4、M5 各交付 1 件，M3 隔离 1 件，核差为 0。','wps_audit','','wps');
+addStep(3,'结束派工','点击「打开接单页」，按 Shift+R（或点击结束派工）完成本批次归档收单。','三岗回执齐备、三件结单且待传归零，WX017 / B01 归档收单！','finish','','order');
+
+const N=STEPS.length;
+
+// ── 全局演练状态 ────────────────────────────────────────────────────────────
+let n=0, role=3, mode=0, guideOn=true, p2Tab='视觉台', p2Sub='检测';
+let room='', mqttClient=null, mqttOnline=false, mqttPulse=null, mqttTopic='', peers={};
+const myid=randomId();
+let p1Spec='', p1Result='', p1TicketInput='B01/S01/1';
+let routeCodeDraft='for role in ROLES:\n    send("task/" + role, tasks[role])';
+let routeAuditState='idle'; // idle | pass | fail
+let routeAuditMsg='待审计 · 按 F5 或点击「运行审计」执行本地校验（不触发真实下发）';
+let routeFoldOpen=false;
+let p2CodeDraft=`def scale(mm, pixels):\n    return mm / pixels\n\ndef verify(name, mm, width):\n    if name not in ranges or not 0 < width <= max_width:\n        return False\n    low, high = ranges[name]\n    return low <= mm < high\n\ndef trigger(hits, locked):\n    return hits >= 3 and not locked\n\ndef infer(model, frame):\n    return model.predict(frame, imgsz=960, conf=0.22, iou=0.55, verbose=False)[0]`;
+let p2ReadyCount=0, p2CodeMsg='可手写后按 F5 校验 4 个函数（比赛版空模板可点「还原空白模板」自测）';
+let p2TimerSec=600, p2TimerRun=false;
+let sqlInput="SELECT t, count(*), sum(1-sent) FROM events WHERE t GLOB 'B01/*' GROUP BY t ORDER BY t";
+let sqlRanOk=false, sqlOutputHtml='';
+let toastTimer=null;
+let syncLogs=[];
+
+function randomId(){
+  const a=new Uint8Array(4);
+  (window.crypto||window.msCrypto).getRandomValues(a);
+  return Array.from(a,x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+}
+function lsGet(k){try{return localStorage.getItem('wx017_hmi_v3_'+k)||''}catch{return ''}}
+function lsSet(k,v){try{localStorage.setItem('wx017_hmi_v3_'+k,String(v))}catch{}}
+function nowClock(){const d=new Date();return d.toTimeString().slice(0,8)}
+function toast(msg){
+  const t=$('toast');t.textContent=msg;t.hidden=false;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,2600);
+}
+function done(ev,partIdx){
+  return STEPS.slice(0,n).some(x=>x.ev===ev&&(partIdx===undefined||x.part===partIdx));
+}
+function curStep(){return STEPS[n]||{r:0,part:-1,a:'演练完成',h:'WX017 / B01 全部 46 步闭环已完成！',s:'',ev:'',tab:'',modal:''}}
+
+// ── 从当前步数 n 派生出与电脑端完全一致的真实台账与 KPI 数据 ────────────────
+function deriveState(){
+  const routeReady=done('audit_f5');
+  const staged=done('stage_order')&&!done('dispatch');
+  const dispatched=done('dispatch')&&!done('finish');
+  const archived=done('finish');
+  const batch=dispatched?BATCH_ID:'';
+  const archive=archived?BATCH_ID:'';
+  const signs={
+    p1:done('sign_p1')?'confirmed':(dispatched?'received':(routeReady?'ready':'offline')),
+    p2:done('sign_p2')?'confirmed':(dispatched?'received':(routeReady?'ready':'offline')),
+    p4:done('sign_p4')?'confirmed':(dispatched?'received':(routeReady?'ready':'offline'))
+  };
+  const receiptCount=['p1','p2','p4'].filter(k=>signs[k]==='confirmed').length;
+  const syncPaused=done('sync_pause')&&!done('sync_resume');
+  const syncOn=done('sync_on')&&!syncPaused;
+  const rows=[];
+  let totalEvents=0, pendingEvents=0;
+  for(let i=0;i<3;i++){
+    const sm=SAMPLES[i];
+    const hasJob=done('job',i), hasVis=done('vision',i), hasMac=done('machine',i), hasRes=done('result',i);
+    const evCnt=(hasJob?1:0)+(hasVis?1:0)+(hasMac?1:0)+(hasRes?1:0);
+    if(evCnt>0){
+      const isPending=(i>0)&&!done('sync_resume');
+      const pend=isPending?evCnt:0;
+      totalEvents+=evCnt; pendingEvents+=pend;
+      let st='待视觉', tone='warn';
+      if(hasRes){st=sm.iso?'隔离已确认':'落点一致'; tone=sm.iso?'iso':'ok';}
+      else if(hasMac){st='待实物结单'; tone='warn';}
+      else if(hasVis){st=sm.iso?'隔离待结单':'待分拣采集'; tone='warn';}
+      rows.push({
+        idx:i, ticket:sm.ticket, id:sm.id, spec:sm.spec,
+        hasJob, hasVis, hasMac, hasRes,
+        vSpec:hasVis?sm.vSpec:null, vMm:hasVis?sm.vMm:null, conf:hasVis?sm.conf:null,
+        duty:hasMac?sm.duty:null, pps:hasMac?sm.pps:null,
+        result:hasRes?sm.result:null, status:st, tone, evCnt, pend, iso:sm.iso
+      });
+    }
+  }
+  const cloudEvents=totalEvents-pendingEvents;
+  const activeRow=rows.find(r=>!r.hasRes)||null;
+  // KPI
+  const closedCnt=rows.filter(r=>r.hasRes).length;
+  const okCnt=rows.filter(r=>r.hasRes&&!r.iso).length;
+  const yieldPct=rows.length?((rows.filter(r=>r.hasRes).length/rows.length)*100).toFixed(1)+'%':'—';
+  const visRows=rows.filter(r=>r.hasVis);
+  const matchCnt=visRows.filter(r=>r.spec===r.vSpec).length;
+  const matchPct=visRows.length?((matchCnt/visRows.length)*100).toFixed(1)+'%':'—';
+  const avgConf=visRows.length?(visRows.reduce((a,b)=>a+b.conf,0)/visRows.length).toFixed(2):'—';
+  // 实时机械状态
+  const s=curStep(), pi=s.part;
+  const camOn=done('cam_on'), u4Conn=done('u4_conn');
+  let beltRun=false, rollerRun=false, curDuty=0, curPps=0, feedState='已卸力';
+  if(pi>=0){
+    beltRun=(done('belt_in',pi)&&!done('belt_halt',pi))||(done('belt_out',pi)&&!done('all_stop',pi));
+    rollerRun=done('roller_on',pi)&&!done('all_stop',pi);
+    if(rollerRun){curDuty=SAMPLES[pi].duty||42; curPps=SAMPLES[pi].pps||118;}
+    if(done('feed_jog',pi)&&!done('belt_halt',pi)) feedState='点动已完成 · 自动卸力';
+  }
+  // 链路六档
+  const diagLevel=routeReady?6:5;
+  return {
+    routeReady,staged,dispatched,archived,batch,archive,signs,receiptCount,
+    syncPaused,syncOn,rows,activeRow,totalEvents,pendingEvents,cloudEvents,
+    closedCnt,okCnt,yieldPct,matchCnt,visRows,matchPct,avgConf,
+    camOn,u4Conn,beltRun,rollerRun,curDuty,curPps,feedState,diagLevel
+  };
 }
 
+function pushSyncLog(txt){
+  syncLogs.push('['+nowClock()+'] '+txt);
+  if(syncLogs.length>12) syncLogs.shift();
+}
+
+// ── 推进逻辑与联动 ──────────────────────────────────────────────────────────
+function focusRoleForStep(){
+  const s=curStep();
+  role=mode||s.r||3;
+  if(!room&&s.tab) p2Tab=s.tab;
+  if(s.part>=0){
+    p1TicketInput=SAMPLES[s.part].ticket;
+  }
+}
+function advanceTo(nextN){
+  const prev=n;
+  n=Math.max(0,Math.min(N,nextN));
+  lsSet('step_'+room,n);
+  // 补充逼真的续传日志
+  if(n>prev){
+    const ev=STEPS[n-1]?.ev;
+    if(ev==='sync_on') pushSyncLog('云端通道就绪 · 云端台账实查同步');
+    if(ev==='sync_pause') pushSyncLog('云同步暂停 · 待传 0 条已驻留 SQLite 缓冲池');
+    if(ev==='result'&&STEPS[n-1].part===1) pushSyncLog('云同步暂停中 · 待传 3 条已驻留 SQLite 缓冲池');
+    if(ev==='result'&&STEPS[n-1].part===2) pushSyncLog('云同步暂停中 · 待传 7 条已驻留 SQLite 缓冲池');
+    if(ev==='sync_resume'){
+      pushSyncLog('云同步恢复 · 开始补传 7 条');
+      pushSyncLog('自动续传确认 7 条 · 边云一致');
+    }
+    if(ev==='job'){p1Spec='';}
+    if(ev==='result'){p1Result='';}
+  }
+  if(!room) focusRoleForStep();
+  render();
+  sendRoomState();
+}
+
+function performStep(expectedEv){
+  const s=curStep();
+  if(n>=N) return toast('本次演练已全部完成，可点击「重新演练」');
+  if(room&&!mqttOnline) return toast('等待多人联排连接恢复…');
+  if(s.r!==role) return toast('当前应由 '+s.r+' 号操作（'+s.a+'）');
+  if(expectedEv&&s.ev!==expectedEv) return toast('当前步骤应为：'+s.a);
+  // 1 号开单与结单强制核对下拉选项
+  if(s.ev==='job'){
+    const want=SAMPLES[s.part].spec;
+    const tVal=($('p1TicketIn')?.value||p1TicketInput).trim();
+    if(tVal!==SAMPLES[s.part].ticket) return toast('试次编号应为 '+SAMPLES[s.part].ticket+'（可点「填入本批首件编号」）');
+    if(p1Spec!==want) return toast('请核对卡尺读数：'+SAMPLES[s.part].id+' 应选规格 '+want);
+  }
+  if(s.ev==='result'){
+    const want=SAMPLES[s.part].result;
+    if(p1Result!==want) return toast('请核对实物落点：'+SAMPLES[s.part].id+' 应选「'+want+'」');
+  }
+  advanceTo(n+1);
+}
+
+function skipTeammates(){
+  if(!mode) return;
+  let k=n;
+  while(k<N&&STEPS[k].r!==mode) k++;
+  advanceTo(k);
+}
+function chooseRole(r){
+  role=r;
+  if(!room&&mode){mode=r;$('modeSel').value=String(r);lsSet('mode',r);}
+  render();sendRoomState();
+}
+function toggleGuide(){
+  guideOn=!guideOn;
+  $('btnGuideToggle').textContent=guideOn?'引导: 开':'盲练考核';
+  $('btnGuideToggle').className='btn-sm '+(guideOn?'btn-ghost':'btn-gold');
+  render();
+}
+function restartPractice(){
+  if(room){openRooms();return;}
+  if(!confirm('从第 1 步重新开始 WX017 四岗演练？')) return;
+  syncLogs=[];p1Spec='';p1Result='';p1TicketInput='B01/S01/1';
+  routeAuditState='idle';routeAuditMsg='待审计 · 按 F5 或点击「运行审计」执行本地校验（不触发真实下发）';
+  sqlRanOk=false;sqlOutputHtml='';
+  advanceTo(0);
+}
+
+// ── 辅助：高亮判定 ──────────────────────────────────────────────────────────
+function hl(ev,extra=true){
+  const s=curStep();
+  return (guideOn&&s.r===role&&s.ev===ev&&extra)?' focus-ring':'';
+}
+
+// ── 产线 SVG（视觉检测区 & 工位数字孪生共用） ───────────────────────────────
+function conveyorSvg(st,forTwin=false){
+  const s=curStep(), i=s.part;
+  const active=i>=0&&done('job',i)&&!done('result',i);
+  const seen=active&&done('vision',i);
+  const placed=active&&(done('feed_jog',i)||seen);
+  const movingOut=active&&done('belt_out',i)&&!done('all_stop',i);
+  const sx=movingOut?64:182;
+  const sm=i>=0?SAMPLES[i]:null;
+  const labelText=seen?(sm.spec+' '+(sm.conf*100).toFixed(1)+'% · '+sm.vMm+'mm'):(active?(done('clear',i)?(placed?'单件到位 · 检测中':'等单件入场'):'请清场 5 帧'):'等 1 号开单');
+  const beltAnim=st.beltRun?'<animate attributeName="stroke-dashoffset" from="0" to="28" dur="0.5s" repeatCount="indefinite"/>':'';
+  const rollGlow=st.rollerRun?'#56E1BF':'#7D99B5';
+  return `<svg viewBox="0 0 420 170" style="width:100%;display:block;background:#070E18">
+    <defs>
+      <pattern id="g_${forTwin?1:0}" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#15263A" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="420" height="170" fill="url(#g_${forTwin?1:0})"/>
+    <g fill="#9BB3CC" font-size="11" font-weight="700" text-anchor="middle">
+      <text x="60" y="22">01 出料双滚筒</text>
+      <text x="200" y="22">YOLO11n-OBB 相机检测区</text>
+      <text x="360" y="22">02 入料口</text>
+    </g>
+    <!-- 传送带 -->
+    <rect x="108" y="48" width="286" height="62" rx="14" fill="#1D2E42" stroke="#314B69" stroke-width="1.5"/>
+    <path d="M122 79H380" stroke="#5D7D9E" stroke-width="34" stroke-dasharray="4 10" opacity=".65">${beltAnim}</path>
+    <!-- 双滚筒 -->
+    <g stroke="${rollGlow}" stroke-width="18" stroke-linecap="round">
+      <path d="M26 60H90M26 98H90"/>
+    </g>
+    <text x="58" y="130" fill="${st.rollerRun?'#56E1BF':'#7088A3'}" font-size="11" text-anchor="middle" font-family="monospace">${st.rollerRun?('PWM '+st.curDuty+'% · '+st.curPps+' pps'):'已停 · 0 pps'}</text>
+    <!-- 检测 ROI 绿框 -->
+    <rect x="136" y="34" width="128" height="90" rx="6" fill="rgba(46,196,134,.08)" stroke="#2EC486" stroke-width="2" stroke-dasharray="6 4"/>
+    ${placed?`
+      <g transform="translate(${sx},79) rotate(-12)">
+        <rect x="-16" y="-6" width="44" height="12" rx="2" fill="#E6C37A" stroke="#5A421C" stroke-width="1.2"/>
+        <rect x="-23" y="-12" width="9" height="24" rx="2" fill="#F2D48F" stroke="#5A421C" stroke-width="1.2"/>
+        <path d="M-8 -6l-3 12M0 -6l-3 12M8 -6l-3 12M16 -6l-3 12M24 -6l-3 12" stroke="#7A5B2A" stroke-width="1.3"/>
+        ${seen?`<rect x="-28" y="-17" width="62" height="34" fill="none" stroke="${sm.iso?'#E2B25E':'#2EC486'}" stroke-width="2"/>`:''}
+      </g>
+      ${seen?`<text x="${sx}" y="48" fill="${sm.iso?'#E2B25E':'#56E1BF'}" font-size="12" font-weight="800" text-anchor="middle" font-family="monospace">${sm.spec} ${(sm.conf*100).toFixed(1)}%</text>`:''}
+    `:''}
+    <!-- 底部状态条 -->
+    <rect x="12" y="140" width="396" height="22" rx="4" fill="#0D1724" stroke="#22364F"/>
+    <text x="210" y="155" fill="${seen?'#56E1BF':'#A8C0D8'}" font-size="12" font-weight="700" text-anchor="middle" font-family="monospace">${st.camOn||forTwin?labelText:'点击「实时相机」接入树莓派 8080 视频流'}</text>
+  </svg>`;
+}
+
+// ── 顶部 F8 联机条 + HMI 通用骨架渲染 ────────────────────────────────────────
+function renderCommonTop(st,r){
+  const m=ROLE_META[r];
+  const onlineTxt=st.routeReady?'派工正常':'等待派工心跳';
+  const onlineCol=st.routeReady?'var(--green)':'var(--gold)';
+  const cloudTxt=st.syncPaused?'已暂停':(st.syncOn?'在线':'未确认');
+  const guardHtml=`<div class="guard-bar">
+    <div class="guard-left">
+      <span class="guard-state" style="color:${onlineCol}">${onlineTxt}</span>
+      <span class="guard-peers">1 号 ${r===1?'在线':'在线'} &nbsp; 2 号 在线 &nbsp; 3 号 在线 &nbsp; 4 号 在线 &nbsp; / &nbsp; 12 ms &nbsp; / &nbsp; 云端${cloudTxt}</span>
+    </div>
+    <button class="btn-sm btn-green" onclick="openGuardModal()">联机监控 F8</button>
+  </div>`;
+
+  // Header
+  const routeBadge=r===3?`<span class="badge-route ${st.routeReady?'ok':'warn'}">${st.routeReady?'路由 · F5 已审计':'路由 · 待 F5 审计'}</span>`:'';
+  const u4Lamp=r===3
+    ?(st.u4Conn?{t:'ok',d:'U4 采集就绪'}:{t:'warn',d:'等待 2 号连接 U4'})
+    :(st.syncPaused?{t:'warn',d:'云同步已暂停 · 缓冲驻留'}:(st.syncOn?{t:'ok',d:'边云一致 · 18790 可达'}:{t:'idle',d:'云同步未开启'}));
+  const diagTone=st.diagLevel===6?'ok':'warn';
+  const diagLabel=st.diagLevel===6?'L6 四岗派工链路正常':'L5 Edge 在线，等待 3 号派工心跳 / 路由未审计';
+  const diagHint=st.diagLevel===6?'四岗链路正常：可继续 SOP 作业':'3 号处于 --write 联锁模式：请先完成 F5 代码审计解锁派工心跳';
+
+  const headerHtml=`<div class="hmi-header">
+    <div class="hdr-row1">
+      <div class="hdr-title">
+        <span class="role-badge" style="background:${m.color}">${m.code}</span>
+        <span class="hdr-h1">${m.title}</span>
+      </div>
+      <div class="hdr-meta">
+        <span class="tag-order">工单 <b>${ORDER_ID}</b></span>
+        <span class="badge-batch">批次 ${st.batch||(st.archive?'归档 '+st.archive:'待派工')}</span>
+        ${routeBadge}
+        <div class="hdr-clock"><div class="t" id="liveClock">${nowClock()}</div><div class="d">2026-12-25 赛场仿真</div></div>
+      </div>
+    </div>
+    <div class="hdr-lamps">
+      <div class="lamps-wrap">
+        <div class="lamp ok"><i class="dot"></i><b>TLS 8883</b><span>TLS 8883 已通过</span></div>
+        <div class="lamp ok"><i class="dot"></i><b>Edge</b><span>Edge 心跳 正常</span></div>
+        <div class="lamp ${st.routeReady?'ok':'warn'}"><i class="dot"></i><b>派工心跳</b><span>${st.routeReady?'派工心跳正常':'派工心跳暂停 · 路由未就绪'}</span></div>
+        <div class="lamp ${u4Lamp.t}"><i class="dot"></i><b>U4/云端</b><span>${u4Lamp.d}</span></div>
+      </div>
+      <button class="btn-sm btn-ghost" onclick="openSelfcheckModal()">联机自检</button>
+    </div>
+    <div class="diag-strip ${diagTone}"><b>${diagLabel}</b><span>${diagHint}</span></div>
+  </div>`;
+
+  // Stepper (P1/P3/P4)
+  let stepHtml='';
+  if(HMI_STEPS[r]){
+    let doneArr=[false,false,false,false,false];
+    if(r===1) doneArr=[done('sign_p1'),done('job',0),done('machine',0)||st.closedCnt>=1,st.closedCnt>=3,done('wps_audit')];
+    if(r===3) doneArr=[true,st.routeReady,st.receiptCount===3,done('machine',2),st.archived];
+    if(r===4) doneArr=[done('open_twin')&&done('sync_on'),done('sign_p4'),done('sync_pause'),done('sql_audit'),done('sync_resume')];
+    const curIdx=doneArr.findIndex(v=>!v);
+    stepHtml=`<div class="stepper">
+      <div class="steps-grid">${HMI_STEPS[r].map((nm,idx)=>{
+        const cls=doneArr[idx]?'done':(idx===curIdx?'cur':'');
+        const sub=doneArr[idx]?'已完成':(idx===curIdx?'当前步骤':'待执行');
+        return `<div class="step-item ${cls}"><div class="step-num">${doneArr[idx]?'✓':('0'+(idx+1))}</div><div class="step-name">${nm}</div><div class="step-sub">${sub}</div></div>`;
+      }).join('')}</div>
+      <div class="stepper-foot"><b>当前步骤 ${curIdx<0?'全部完成':('0'+(curIdx+1)+' · '+HMI_STEPS[r][curIdx])}</b><span>${curIdx<0?'本批闭环已完成':HMI_HINTS[r][curIdx]}</span></div>
+    </div>`;
+  }
+
+  // KPI strip
+  const kpiHtml=`<div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-top"><span class="kpi-title">本批达成率 / 良率</span><span class="kpi-val ${st.rows.length?'ok':'idle'}">${st.yieldPct}</span></div><div class="kpi-sub"><span>${st.closedCnt}/${st.rows.length||3} 试次已结单</span><span>100% 为达标</span></div></div>
+    <div class="kpi-card"><div class="kpi-top"><span class="kpi-title">人机（卡尺-视觉）一致率</span><span class="kpi-val ${st.visRows.length?'ok':'idle'}">${st.matchPct}</span></div><div class="kpi-sub"><span>${st.matchCnt}/${st.visRows.length} 规格相符</span><span>只读派生</span></div></div>
+    <div class="kpi-card"><div class="kpi-top"><span class="kpi-title">平均视觉置信度</span><span class="kpi-val ${st.visRows.length?'ok':'idle'}">${st.avgConf}</span></div><div class="kpi-sub"><span>${st.visRows.length} 条视觉记录</span><span>YOLO11n-OBB</span></div></div>
+  </div>`;
+
+  return {guardHtml,headerHtml,stepHtml,kpiHtml};
+}
+
+// ── 右侧共享：实时生产台账（双击看全链路履历卡） ─────────────────────────────
+function renderLedgerCard(st){
+  const body=st.rows.length?st.rows.map(r=>`
+    <tr class="row-${r.tone}" onclick="openTraceModal(${r.idx})" title="点击查看全链路工艺履历卡">
+      <td><b>${r.ticket}</b></td>
+      <td>${r.spec}</td>
+      <td>${r.vMm!==null?r.vMm.toFixed(2):'—'}</td>
+      <td>${r.duty!==null?r.duty+'%':'—'}</td>
+      <td>${r.pps!==null?r.pps:'—'}</td>
+      <td><b>${r.status}</b></td>
+    </tr>`).join(''):`<tr><td colspan="6" class="ledger-empty">暂无试次记录 · 等待 1 号来料建单</td></tr>`;
+  return `<div class="card">
+    <div class="card-head">
+      <div class="card-title"><i class="card-accent" style="background:var(--accent)"></i>实时生产台账 <span style="font-size:12px;color:var(--muted);font-weight:600">本批 ${st.batch||st.archive||'—'} · 已结 ${st.closedCnt}/3 · 记录 ${st.totalEvents} 条</span></div>
+      <button class="btn-sm btn-ghost" onclick="${st.rows.length?'openTraceModal('+(st.rows.length-1)+')':'toast(\'尚无试次记录，完成建单后可查看履历卡\')'}">查看追溯卡</button>
+    </div>
+    <div style="font-size:11px;color:var(--dim);margin-bottom:6px">点击台账任意行查看《全链路工艺履历卡》与 SHA-256 指纹</div>
+    <div style="overflow-x:auto">
+      <table class="ledger-table">
+        <thead><tr><th>试次</th><th>规格</th><th>视觉 mm</th><th>占空比</th><th>脉冲</th><th>状态</th></tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderAlarmBar(st){
+  const hasWarn=!st.routeReady||st.syncPaused;
+  const logs=[];
+  if(!st.routeReady) logs.push(`<div class="a-warn">[${nowClock()}] ■ 路由联锁 · --write 模式尚未通过 F5 审计，3 号派工心跳保持暂停</div>`);
+  if(st.syncPaused) logs.push(`<div class="a-warn">[${nowClock()}] ■ 断云演练 · 云同步已暂停，数据驻留边缘 SQLite 缓冲池（待传 ${st.pendingEvents} 条 · 零丢失）</div>`);
+  if(done('sync_resume')) logs.push(`<div class="a-ok">[${nowClock()}] ■ 续传核验 · 自动续传确认 7 条，待传清零，边云完全一致</div>`);
+  if(!logs.length) logs.push(`<div class="a-ok">[${nowClock()}] ■ 系统运行正常 · 规则 A（规格冲突）/ 规则 B（脉冲异常）均无触发</div>`);
+  return `<div class="alarm-bar ${hasWarn?'has-warn':''}">
+    <div class="alarm-head">
+      <div><span class="alarm-title">系统诊断告警</span> <span style="font-size:11px;color:var(--dim);font-family:var(--mono)">ALARM · DIAGNOSTICS</span> <span class="alarm-badge">${hasWarn?'注意 · 状态提示':'正常 · 无故障告警'}</span></div>
+      <span style="font-size:11px;color:var(--dim)">边缘规则只读派生 · 不改变 events 写入规则与条数</span>
+    </div>
+    <div class="alarm-logs">${logs.join('')}</div>
+  </div>`;
+}
+
+// ── P1 / P3 / P4 主控面板 ───────────────────────────────────────────────────
+function renderP1Left(st){
+  const s=curStep(), pi=s.part;
+  const curTicket=st.activeRow?st.activeRow.ticket:'';
+  const sm=pi>=0?SAMPLES[pi]:null;
+  const measured=pi>=0&&done('measure',pi);
+  const canOpen=st.dispatched&&!st.activeRow;
+  const canFinish=!!st.activeRow;
+  const lockMsg=!st.dispatched?'操作联锁 · 未收到本批派工，请等待 3 号接单派工':(st.activeRow?'操作联锁 · 在途试次 '+curTicket+' 待复核与结单':'联锁已解除 · 请按卡尺基准依次完成 S01/S02/S03 建单');
+  const signSt=st.signs.p1;
+  const signLabel=st.batch?(ORDER_ID+'  '+st.batch+'  '+(signSt==='confirmed'?'已确认':'待确认')):(st.routeReady?'派工在线':'等待派工连接');
+  return `
+  <div class="sign-bar">
+    <div class="sign-left">
+      <span style="font-size:12px;color:var(--muted);font-weight:700">工单签收</span>
+      <button class="sign-chip ${signSt==='confirmed'?'ok':'warn'}${hl('sign_p1')}" onclick="openSignModal(1)">${signLabel}</button>
+    </div>
+    <span class="sign-note">工单 WX017 · 签收仅回执派工，不开单、不启动设备</span>
+  </div>
+  <div class="workspace">
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><i class="card-accent" style="background:var(--p1)"></i>① 来料建单与落点复核</div>
+          <span class="card-sub">卡尺基准建单 · 实物落点结单</span>
+        </div>
+        <!-- 模拟卡尺读数条 -->
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:var(--bg-deep);border:1px solid var(--border);border-radius:5px;padding:8px 10px;margin-bottom:9px">
+          <div>
+            <div style="font-size:11px;color:var(--dim)">数字游标卡尺基准读数</div>
+            <div style="font-family:var(--mono);font-size:15px;font-weight:800;color:${measured?'var(--green)':'var(--gold)'}">${measured?(sm.id+' · '+sm.spec+' · '+sm.caliper):'等待取件量测（WX017 配料：M4×20 / M5×28）'}</div>
+          </div>
+          <button class="btn-sm btn-primary${hl('measure')}" onclick="performStep('measure')">卡尺测量</button>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>试次编号（批次/件/次）</label>
+            <input type="text" id="p1TicketIn" value="${esc(curTicket||p1TicketInput)}" oninput="p1TicketInput=this.value" style="font-family:var(--mono);font-weight:700">
+          </div>
+          <div class="field">
+            <label>来料规格（卡尺）</label>
+            <select id="p1SpecSel" onchange="p1Spec=this.value" class="${hl('job',!p1Spec)}">
+              <option value="">请选择</option>
+              ${['M3','M4','M5','M6'].map(v=>`<option value="${v}" ${p1Spec===v?'selected':''}>${v}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label>实物落点结果</label>
+            <select id="p1ResSel" onchange="p1Result=this.value" class="${hl('result',!p1Result)}">
+              <option value="">请选择</option>
+              ${['M4 盒','M5 盒','M6 盒','未投料'].map(v=>`<option value="${v}" ${p1Result===v?'selected':''}>${v}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-green${hl('job')}" ${canOpen?'':'disabled'} onclick="performStep('job')">按卡尺基准开单</button>
+          <button class="btn-gold${hl('result')}" ${canFinish?'':'disabled'} onclick="performStep('result')">确认实收并结单</button>
+          <button class="btn-ghost" onclick="prefillTicket()">填入本批首件编号</button>
+          <button class="btn-ghost${hl('wps_audit')}" ${st.rows.length?'':'disabled'} onclick="openWpsModal()">复制三件到 WPS</button>
+        </div>
+        <div class="reason-bar ${st.dispatched&&!st.activeRow?'ok':'warn'}">● ${lockMsg}</div>
+        <div class="wps-box">
+          <div class="t">WPS 核差公式</div>
+          <code>C2: =COUNTIFS(B$7:B$9,A2,C$7:C$9,"相符",D$7:D$9,1) &nbsp;&nbsp; D2: =B2-C2</code>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title"><i class="card-accent" style="background:var(--p1)"></i>② 批次执行与交接</div><span class="card-sub">四岗只读状态</span></div>
+        <div class="kv-grid c4">
+          <div class="kv"><div class="k">当前试次</div><div class="v ${st.activeRow?'warn':'idle'}">${st.activeRow?st.activeRow.ticket:'无进行中试次'}</div><div class="d">${st.activeRow?st.activeRow.status:'等待量测建单'}</div></div>
+          <div class="kv"><div class="k">派工批次</div><div class="v ${st.batch?'ok':'idle'}">${st.batch||st.archive||'—'}</div><div class="d">${st.batch?'当前派工批次':(st.archive?'已归档':'待 3 号派工')}</div></div>
+          <div class="kv"><div class="k">三岗签收</div><div class="v ${st.receiptCount===3?'ok':'warn'}">${st.receiptCount}/3</div><div class="d">P1/2/4 签收回执</div></div>
+          <div class="kv"><div class="k">边云同步</div><div class="v ${st.syncPaused?'warn':(st.syncOn?'ok':'idle')}">${st.syncPaused?'本地缓冲':(st.syncOn?'边云一致':'未开启')}</div><div class="d">待传 ${st.pendingEvents} 条</div></div>
+        </div>
+      </div>
+    </div>
+    <div>${renderLedgerCard(st)}</div>
+  </div>`;
+}
+
+function prefillTicket(){
+  const idx=Math.min(2,deriveState().rows.length);
+  p1TicketInput=SAMPLES[idx].ticket;
+  if($('p1TicketIn')) $('p1TicketIn').value=p1TicketInput;
+  toast('已填入试次编号：'+p1TicketInput);
+}
+
+function renderP3Left(st){
+  const locked=!st.routeReady;
+  const cn={offline:'待回执',ready:'在线',received:'已送达',confirmed:'已确认'};
+  const delivery=`${ORDER_ID} ${st.batch||(st.archive?'上批 '+st.archive+' 已归档':'班前点检')} · 1 号 ${cn[st.signs.p1]} / 2 号 ${cn[st.signs.p2]} / 4 号 ${cn[st.signs.p4]}`;
+  const lockBanner=locked?`<div class="lock-banner">🔒 [路由联锁] 联锁生效 · --write 现场编程模式尚未通过 F5 路由审计，接单派工已锁定 · 请点击「现场编程」按 F5 通过审计</div>`:'';
+  const cur=st.activeRow;
+  const curMac=cur&&cur.hasMac?`占空比 ${cur.duty}% · ${cur.pps} 脉冲/s`:(st.rollerRun?`实时 ${st.curDuty}% · ${st.curPps} 脉冲/s`:'空闲 · 0 脉冲/s');
+  return `
+  ${lockBanner}
+  <div class="workspace">
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><i class="card-accent" style="background:var(--p3)"></i>① 调度派工与路由联锁</div>
+          <span class="card-sub">F5 审计 → 接单派工 → 3/3 签收</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn-green${hl('stage_order')}${hl('dispatch')}${hl('finish')}" onclick="openOrderModal()">打开接单页</button>
+          <button class="btn-gold${hl('audit_f5')}" onclick="openRouteModal()">现场编程 (F5)</button>
+        </div>
+        <div style="font-weight:700;font-size:13px;margin:6px 0 8px;color:var(--text)">${delivery}</div>
+        <div class="reason-bar ${locked?'warn':'ok'}">● ${locked?'路由联锁 · 请先完成 F5 代码审计；接单派工已锁定，现场编程可用':'F5 路由审计已通过 · 3/3 路由命中，接单派工已解锁'}</div>
+        <div class="kv-grid c4" style="margin-top:8px">
+          <div class="kv"><div class="k">派工阶段</div><div class="v ${st.dispatched?'ok':'idle'}">${st.archived?'结单归档':(st.dispatched?(st.receiptCount===3?'生产执行':'三岗签收'):(st.staged?'紧急插单':'班前点检'))}</div><div class="d">三岗签收 ${st.receiptCount}/3</div></div>
+          <div class="kv"><div class="k">路由状态</div><div class="v ${locked?'warn':'ok'}">${locked?'待 F5 审计':'F5 已审计'}</div><div class="d">${locked?'点「现场编程」':'3/3 路由命中'}</div></div>
+          <div class="kv"><div class="k">三岗签收</div><div class="v ${st.receiptCount===3?'ok':'warn'}">${st.receiptCount}/3</div><div class="d">P1/P2/P4 回执</div></div>
+          <div class="kv"><div class="k">归档批次</div><div class="v ${st.archive?'ok':'idle'}">${st.archive||'暂无归档'}</div><div class="d">Shift+R 结单</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><i class="card-accent" style="background:var(--p3)"></i>② U4 采集与设备参数（只读采集，不启动电机）</div>
+          <span class="card-sub">8787 SSH 隧道遥测</span>
+        </div>
+        <div class="kv-grid">
+          <div class="kv"><div class="k">U4 采集状态</div><div class="v ${st.u4Conn?'ok':'warn'}">${st.u4Conn?(st.rollerRun?'采集中 · 运行':'就绪 · 空闲'):'等待 2 号连接'}</div><div class="d">verified &amp; other &amp; port &amp; 无报警</div></div>
+          <div class="kv"><div class="k">当前试次与遥测</div><div class="v ${cur?'ok':'idle'}">${cur?cur.ticket:'无进行中试次'}</div><div class="d">${curMac}</div></div>
+        </div>
+        <div class="btn-row" style="margin-top:9px;margin-bottom:0">
+          <button class="btn-primary${hl('u4_idle')}" onclick="performStep('u4_idle')">确认已等到空闲</button>
+          <button class="btn-green${hl('machine')}" onclick="performStep('machine')">核对设备采样</button>
+        </div>
+      </div>
+    </div>
+    <div>${renderLedgerCard(st)}</div>
+  </div>`;
+}
+
+function renderP4Left(st){
+  const signSt=st.signs.p4;
+  const signLabel=st.batch?(ORDER_ID+'  '+st.batch+'  '+(signSt==='confirmed'?'已确认':'待确认')):(st.routeReady?'派工在线':'等待派工连接');
+  const bufState=st.syncPaused?'amber':(st.syncOn?'ok':'idle');
+  const bannerTxt=st.syncPaused
+    ?`● 云同步暂停 · 数据已安全驻留 SQLite 边缘缓冲池（待传 ${st.pendingEvents} 条 · 零丢失）`
+    :(done('sync_resume')?'● 自动续传确认 7 条 · 边云一致 · 待传 0 条'
+      :(st.syncOn?'● 云同步运行中 · 边云通道实时同步':'● 同步默认暂停 · 首次点击「开始 / 暂停云同步」开启'));
+  const flowCls=st.syncPaused?'warn':(st.syncOn?'ok':'idle');
+  return `
+  <div class="sign-bar">
+    <div class="sign-left">
+      <span style="font-size:12px;color:var(--muted);font-weight:700">工单签收</span>
+      <button class="sign-chip ${signSt==='confirmed'?'ok':'warn'}${hl('sign_p4')}" onclick="openSignModal(4)">${signLabel}</button>
+    </div>
+    <span class="sign-note">工单 WX017 · 签收仅回执派工，不开单、不启动设备</span>
+  </div>
+  <div class="workspace">
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><i class="card-accent" style="background:var(--p4)"></i>① 云同步与容灾控制</div>
+          <span class="card-sub">断云容灾 → 只读审计 → 断点续传</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn-green${hl('sync_on')}${hl('sync_pause')}${hl('sync_resume')}" onclick="handleP4SyncToggle()">${st.syncOn?'暂停云同步':'开始 / 恢复云同步'}</button>
+          <button class="btn-purple${hl('open_twin')}" onclick="openTwinModal()">打开工位孪生</button>
+          <button class="btn-primary${hl('sql_audit')}" onclick="openSqlModal()">只读查账终端 (SQL)</button>
+          <button class="btn-ghost" onclick="openWpsModal()">查看 WPS 核差</button>
+        </div>
+
+        <!-- 复刻 cards-paused.png 边云缓冲三卡 -->
+        <div class="buf-tiles">
+          <div class="buf-tile"><div class="bt-l"><div class="bt-name">本地记录</div><div class="bt-sub">树莓派在线</div></div><div class="bt-num" style="color:var(--green)">${st.totalEvents}</div></div>
+          <div class="buf-tile"><div class="bt-l"><div class="bt-name">待上传</div><div class="bt-sub">${st.syncPaused?'同步已暂停':(st.pendingEvents?'等待补传':'当前无待传')}</div></div><div class="bt-num" style="color:${st.pendingEvents?'var(--amber)':'var(--green)'}">${st.pendingEvents}</div></div>
+          <div class="buf-tile"><div class="bt-l"><div class="bt-name">云端记录</div><div class="bt-sub">云端实查 ${nowClock()}</div></div><div class="bt-num" style="color:var(--green)">${st.cloudEvents}</div></div>
+        </div>
+        <div class="flow-strip">
+          <span style="color:var(--muted);font-weight:700;margin-right:4px">边云通道</span>
+          <span class="flow-node ok">1 号来料</span><span class="flow-arr">→</span>
+          <span class="flow-node ok">2 号视觉</span><span class="flow-arr">→</span>
+          <span class="flow-node ok">3 号采集</span><span class="flow-arr">→</span>
+          <span class="flow-node ${flowCls}">SQLite 边缘缓冲池</span><span class="flow-arr">→</span>
+          <span class="flow-node ${flowCls}">SSH 18790</span><span class="flow-arr">→</span>
+          <span class="flow-node ${st.syncOn?'ok':'idle'}">云端台账</span>
+        </div>
+        <div class="buf-banner ${bufState==='idle'?'amber':bufState}">${bannerTxt}</div>
+        <div class="buf-log">${syncLogs.length?syncLogs.slice(-4).map(x=>'<div>'+esc(x)+'</div>').join(''):'<div style="color:var(--dim)">[续传日志] 等待开启云同步…</div>'}</div>
+      </div>
+    </div>
+    <div>${renderLedgerCard(st)}</div>
+  </div>`;
+}
+
+function handleP4SyncToggle(){
+  const s=curStep();
+  if(s.r===4&&['sync_on','sync_pause','sync_resume'].includes(s.ev)){
+    performStep(s.ev);
+  } else {
+    toast('当前步骤不是切换云同步（当前：'+s.r+' 号 · '+s.a+'）');
+  }
+}
+
+// ── P2 专属：视觉赛台 (desk.py) + 8787 单板操作台 ─────────────────────────────
+function renderP2Workspace(st){
+  const s=curStep(), pi=s.part, sm=pi>=0?SAMPLES[pi]:null;
+  const signSt=st.signs.p2;
+  const signLabel=st.batch?(ORDER_ID+'  '+st.batch+'  '+(signSt==='confirmed'?'已确认':'待确认')):(st.routeReady?'派工在线':'等待派工连接');
+  const needTabHint=(guideOn&&s.r===2&&s.tab&&s.tab!==p2Tab)?`<div class="buf-banner amber" style="margin-bottom:8px">提示：当前步骤「${s.a}」在上方【${s.tab}】，请先切换标签页</div>`:'';
+
+  const visLogs=st.rows.filter(r=>r.hasVis).map((r,idx)=>`${String(idx+1).padStart(2,'0')}   ${r.spec}   ${r.iso?'隔离确认':'视觉确认'}  (${(r.conf*100).toFixed(1)}%)`);
+  const seenCur=pi>=0&&done('vision',pi);
+  const mm=String(Math.floor(p2TimerSec/60)).padStart(2,'0'), ss=String(p2TimerSec%60).padStart(2,'0');
+
+  let inner='';
+  if(p2Tab==='视觉台'){
+    const mainArea=p2Sub==='代码'?`
+      <div class="code-box">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
+          <span style="font-size:12px;color:var(--green);font-weight:700">2 号比赛版.py · 四项手写函数（按 F5 或点按钮校验）</span>
+          <div style="display:flex;gap:5px">
+            <button class="btn-sm btn-green" onclick="checkP2Code()">校验并应用 F5</button>
+            <button class="btn-sm btn-ghost" onclick="resetP2Blank()">还原空白模板</button>
+            <button class="btn-sm btn-ghost" onclick="fillP2Answer()">填入标准答案</button>
+          </div>
+        </div>
+        <textarea id="p2CodeArea" class="code-area" style="min-height:230px" spellcheck="false" onkeydown="handleCodeTab(event,'p2')" oninput="p2CodeDraft=this.value">${esc(p2CodeDraft)}</textarea>
+        <div style="font-size:12px;color:var(--gold);margin-top:6px">${esc(p2CodeMsg)}</div>
+      </div>
+    `:`
+      <div class="p2-canvas-wrap">${conveyorSvg(st,false)}</div>
+      <div class="btn-row" style="margin-bottom:0">
+        <button class="btn-green${hl('clear')}" onclick="performStep('clear')">清空视野 (5帧)</button>
+        <button class="btn-primary${hl('vision')}" onclick="performStep('vision')">${pi===1?'模拟异常件复核 (M3隔离)':'查看稳定识别 (3帧上报)'}</button>
+        <button class="btn-ghost" onclick="toast('已框选推荐传送带视野，只识别中心在绿框内的螺丝')">框选视野</button>
+        <button class="btn-ghost" onclick="toast('已执行单帧现场推理（不计入台账）')">现场推理</button>
+      </div>
+    `;
+    inner=`<div class="p2-grid">
+      <div class="p2-stage">
+        <div class="btn-row">
+          <button class="btn-sm btn-ghost" onclick="toast('录像慢放验收：使用真实模型缓存校验手写函数')">重播验收</button>
+          <button class="btn-sm btn-green${hl('cam_on')}" onclick="performStep('cam_on')">实时相机</button>
+          <button class="btn-sm ${p2Sub==='代码'?'btn-gold':'btn-ghost'}" onclick="p2Sub='代码';render()">手写代码 (${p2ReadyCount}/4)</button>
+          <button class="btn-sm ${p2Sub==='检测'?'btn-primary':'btn-ghost'}" onclick="p2Sub='检测';render()">检测画面</button>
+        </div>
+        ${mainArea}
+      </div>
+      <div class="p2-side">
+        <div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #1F344D">
+          <div style="font-size:11px;color:var(--dim);margin-bottom:4px">工单签收（不遮挡急停区）</div>
+          <button class="sign-chip ${signSt==='confirmed'?'ok':'warn'}${hl('sign_p2')}" style="width:100%" onclick="openSignModal(2)">${signLabel}</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="p2-clock">${mm}:${ss}</div>
+          <div style="display:flex;gap:4px">
+            <button class="btn-sm btn-green" onclick="toggleP2Timer()">${p2TimerRun?'暂停':'计时'}</button>
+            <button class="btn-sm btn-ghost" onclick="p2TimerRun=false;p2TimerSec=600;render()">重置</button>
+          </div>
+        </div>
+        <div style="margin-top:8px;font-size:12px;color:#A4B6CB">${st.camOn?'实时相机 · http://192.168.50.20:8080/video':'等待点击「实时相机」'}</div>
+        <div style="font-size:20px;font-weight:800;margin-top:4px;color:${seenCur?'#56E1BF':'#EDF4FC'}">${seenCur?(sm.spec+' &nbsp; '+(sm.conf*100).toFixed(1)+'%'):(st.activeRow?'1 个待复核目标':'—')}</div>
+        <div style="font-family:var(--mono);font-size:12px;color:#8CA6C2;margin-top:4px">
+          长 × 宽 &nbsp; ${seenCur?(sm.vMm+' × 6.80 mm'):'—'}<br>
+          比例 &nbsp;&nbsp;&nbsp; 0.223214 mm/px<br>
+          连续帧 ${seenCur?3:0} &nbsp; 空场 ${pi>=0&&done('clear',pi)?5:0} &nbsp; 手写 ${p2ReadyCount}/4
+        </div>
+        <div style="font-size:12px;color:#56E1BF;font-weight:700;margin-top:6px">${seenCur?(sm.iso?'异常件 M3 · 保持停机隔离':'稳定识别 · '+sm.spec+' 已上报'):(st.activeRow?(done('clear',pi)?'等单件到位':'请先清空视野 5 帧'):'等 1 号建单')}</div>
+        <div style="font-size:11px;color:var(--dim);margin-top:8px">相机识别 / 无运动指令</div>
+        <div class="p2-log">${visLogs.length?visLogs.join('<br>'):'暂无识别记录'}</div>
+      </div>
+    </div>`;
+  } else {
+    // 8787 ESP32 三路单板操作台
+    const actBtn=(label,ev,cls='btn-ghost')=>`<button class="${cls}${hl(ev)}" onclick="handleDeviceBtn('${ev}','${label}')">${label}</button>`;
+    inner=`
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:#131F30;border:1px solid #263E5C;border-radius:6px;padding:9px 12px">
+        <div><b>❯❯ 分拣机 · 单板操作台 (127.0.0.1:8787)</b> <span style="font-size:12px;color:${st.u4Conn?'var(--green)':'var(--gold)'};margin-left:8px">U4 ${st.u4Conn?'已连接 · /dev/ttyACM0 (115200)':'未连接'}</span></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn-sm btn-primary" onclick="toast('比赛单件复核按步骤分别启停：先送检复核再启滚筒，避免误投 M3！')">▶ 一键启动三路</button>
+          ${actBtn('■ 全部停止 (Esc)','all_stop','btn-sm btn-danger')}
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#101A29;border:1px solid #233852;border-radius:6px;padding:8px 12px;margin-top:8px">
+        <b style="font-size:13px">ESP32-S3 设备连接</b>
+        <select style="min-height:30px;padding:3px 8px;font-size:12px"><option>/dev/ttyACM0 · U4 实机固件</option></select>
+        ${actBtn('连接','u4_conn','btn-sm btn-green')}
+        <span style="font-size:11px;color:var(--dim)">115200 · 连接不会启动电机 · Esc 随时全停</span>
+      </div>
+      <div class="u4-grid">
+        <div class="u4-card">
+          <h3><span><em>01</em>出料滚筒</span><span style="font-size:11px;color:var(--muted)">B 路</span></h3>
+          <div class="u4-metrics">
+            <div class="u4-m"><span>板端 PWM</span><strong>${st.rollerRun?st.curDuty+'%':'0%'}</strong></div>
+            <div class="u4-m"><span>编码器</span><strong style="color:${st.rollerRun?'var(--green)':'inherit'}">${st.rollerRun?st.curPps:'0'}</strong></div>
+            <div class="u4-m"><span>状态</span><strong>${st.rollerRun?'运转中':'已停'}</strong></div>
+          </div>
+          <div class="btn-row" style="margin-bottom:0">
+            ${actBtn('启动 / 调速','roller_on','btn-primary')}
+            <button class="btn-ghost" onclick="toast('演练完成分拣后请用顶部「全部停止」一键停稳')">停止滚筒</button>
+          </div>
+        </div>
+        <div class="u4-card">
+          <h3><span><em>02</em>入料舵机</span><span style="font-size:11px;color:var(--muted)">360° 连续</span></h3>
+          <div class="u4-metrics">
+            <div class="u4-m"><span>通道</span><strong>CH1</strong></div>
+            <div class="u4-m"><span>时长</span><strong>500ms</strong></div>
+            <div class="u4-m"><span>状态</span><strong>${st.feedState.slice(0,4)}</strong></div>
+          </div>
+          <div class="btn-row" style="margin-bottom:0">
+            ${actBtn('点动','feed_jog','btn-primary')}
+            <button class="btn-ghost" onclick="toast('单件演练使用「点动」即可，自动卸力更安全')">连续转动</button>
+            <button class="btn-ghost" onclick="toast('舵机已处于卸力状态')">卸力</button>
+          </div>
+        </div>
+        <div class="u4-card">
+          <h3><span><em>03</em>传送带电机</span><span style="font-size:11px;color:var(--muted)">TB6612 · A 路</span></h3>
+          <div class="u4-metrics">
+            <div class="u4-m"><span>目标 PWM</span><strong>${st.beltRun?'60%':'0%'}</strong></div>
+            <div class="u4-m"><span>方向</span><strong style="color:${st.beltRun?'var(--green)':'inherit'}">${st.beltRun?'正转':'停止'}</strong></div>
+            <div class="u4-m"><span>状态</span><strong>${st.beltRun?'运行中':'已停'}</strong></div>
+          </div>
+          <div class="btn-row" style="margin-bottom:0">
+            <button class="btn-primary${hl('belt_in')}${hl('belt_out')}" onclick="handleBeltForward()">正转</button>
+            <button class="btn-ghost" onclick="toast('分拣流程请点击「正转」将样件送向检测区/滚筒')">反转</button>
+            ${actBtn('停止电机','belt_halt','btn-ghost')}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  return `<div class="p2-shell" style="margin-top:8px">
+    <div class="p2-top">
+      <div class="p2-brand">◆ 紧固件视觉工作台<span>/ 比赛版 YOLO11n-OBB</span></div>
+      <div class="p2-tabs">
+        <button class="p2-tab ${p2Tab==='视觉台'?'active':''}${guideOn&&s.r===2&&s.tab==='视觉台'&&p2Tab!=='视觉台'?' focus-ring':''}" onclick="p2Tab='视觉台';render()">视觉工作台 · 检测</button>
+        <button class="p2-tab ${p2Tab==='设备台'?'active':''}${guideOn&&s.r===2&&s.tab==='设备台'&&p2Tab!=='设备台'?' focus-ring':''}" onclick="p2Tab='设备台';render()">分拣机单板操作台 · 8787</button>
+      </div>
+    </div>
+    ${needTabHint}
+    ${inner}
+  </div>
+  <div style="margin-top:8px">${renderLedgerCard(st)}</div>`;
+}
+
+function handleDeviceBtn(ev,label){
+  const s=curStep();
+  if(s.r===2&&s.ev===ev) performStep(ev);
+  else toast('点击了「'+label+'」，当前步骤应为：'+s.r+' 号 · '+s.a);
+}
+function handleBeltForward(){
+  const s=curStep();
+  if(s.r===2&&(s.ev==='belt_in'||s.ev==='belt_out')) performStep(s.ev);
+  else toast('当前步骤不是传送带正转（当前：'+s.r+' 号 · '+s.a+'）');
+}
+
+// ── 弹窗 1：生产工单签收卡（1/2/4 共用，复刻 task_card.py） ──────────────────
+function openSignModal(r){
+  const st=deriveState(), m=ROLE_META[r];
+  const evName='sign_p'+r, confirmed=done(evName), ready=st.dispatched;
+  $('dlgSignBody').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div><div style="font-size:11px;color:var(--dim)">生产工单签收</div><div style="font-size:20px;font-weight:800;font-family:var(--mono)">${ORDER_ID} <span class="badge-batch" style="vertical-align:middle">${st.batch||'未派工'}</span></div></div>
+      <span class="role-badge" style="background:${m.color}">${m.code}</span>
+    </div>
+    <div class="kv-grid" style="margin-bottom:10px">
+      <div class="kv"><div class="k">岗位</div><div class="v" style="font-size:13px">${m.short}</div></div>
+      <div class="kv"><div class="k">签收时限</div><div class="v ok" style="font-size:13px">即时签收 · 不启动设备</div></div>
+    </div>
+    <div class="kv" style="margin-bottom:8px"><div class="k">任务 · TASK</div><div style="font-size:13px;margin-top:3px">${m.task}</div></div>
+    <div class="kv" style="margin-bottom:12px"><div class="k">物料 · ITEMS</div><div style="font-size:13px;color:var(--gold);font-weight:700;margin-top:3px">M4 × 20、M5 × 28 各 1 颗</div></div>
+    <div style="font-size:12px;color:${confirmed?'var(--green)':(ready?'var(--gold)':'var(--red)')};font-weight:700;margin-bottom:10px">
+      ${confirmed?'已确认收到任务 · 回执已上报调度台（不开单、不启动设备）':(ready?'仅确认收到任务，不会开单或启动设备':'尚未收到 3 号派工，请先由 3 号接单派工')}
+    </div>
+    <button class="${confirmed?'btn-ghost':'btn-green'}${hl(evName)}" style="width:100%" ${ready?'':'disabled'} onclick="confirmSign(${r})">${confirmed?'已确认 · 关闭':'确认收到任务'}</button>`;
+  $('dlgSign').showModal();
+}
+function confirmSign(r){
+  const ev='sign_p'+r;
+  if(done(ev)){$('dlgSign').close();return;}
+  if(curStep().r===r&&curStep().ev===ev){
+    $('dlgSign').close();
+    performStep(ev);
+  } else {
+    toast('按演练顺序请先完成当前步骤：'+curStep().r+' 号 · '+curStep().a);
+  }
+}
+
+// ── 弹窗 2：3 号 边缘路由逻辑组态与审计台（复刻 live_skills.py） ──────────────
+function openRouteModal(){
+  renderRouteModalBody();
+  $('dlgRoute').showModal();
+}
+function renderRouteModalBody(){
+  const ok=routeAuditState==='pass', bad=routeAuditState==='fail';
+  $('dlgRouteBody').innerHTML=`
+    <div class="code-box" style="margin-bottom:10px;font-size:12px;color:#A9C2DB;line-height:1.65">
+      <div>■ 协议规范：MQTT over TLS 1.2+ (Port 8883) · 主题根路径 <b style="color:var(--green)">factory/sorter01/</b> · QoS 1</div>
+      <div>■ 函数入口：<b style="color:var(--gold)">def publish(send, tasks):</b>（仅编写函数体：首行顶格，子句缩进 4 空格）</div>
+      <div>■ 上下文：<b>ROLES</b> = ('p1','p2','p4') · <b>tasks[role]</b> 派工载荷 · <b>send("task/" + role, tasks[role])</b></div>
+      <div>■ 校验机制：按 <b>F5</b> 执行本地 AST 安全审计与 3/3 路由沙箱自测（不触发真实下发）</div>
+    </div>
+    <details ${routeFoldOpen?'open':''} ontoggle="routeFoldOpen=this.open" style="background:var(--bg-deep);border:1px solid var(--border);border-radius:6px;padding:8px 10px;margin-bottom:10px;font-size:12px">
+      <summary style="cursor:pointer;color:var(--gold);font-weight:700">分级引导提示（默认折叠 · 点击展开 / Ctrl+G）</summary>
+      <div style="margin-top:6px;color:#C4D8EC"><b>L1 算法逻辑：</b>1. 用 for 循环遍历 ROLES；2. 循环体缩进 4 空格调用 send("task/" + role, tasks[role])。</div>
+      <pre style="margin:6px 0 0;color:var(--green);background:#070C14;padding:6px 8px;border-radius:4px">for role in ROLES:
+    send("task/" + role, tasks[role])</pre>
+    </details>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;flex-wrap:wrap;gap:6px">
+      <b style="font-size:13px">路由函数体 · publish(send, tasks)</b>
+      <div style="display:flex;gap:6px">
+        <button class="btn-sm btn-ghost" onclick="clearRouteDraft()">清空自练</button>
+        <button class="btn-sm btn-ghost" onclick="fillRouteStd()">填入标准写法</button>
+      </div>
+    </div>
+    <textarea id="routeEditor" class="code-area" spellcheck="false" onkeydown="handleCodeTab(event,'route')" oninput="routeCodeDraft=this.value">${esc(routeCodeDraft)}</textarea>
+    <div class="audit-pills">
+      <span class="audit-pill ${ok?'ok':(bad?'bad':'')}">① 语法与缩进 ${ok?'PASS':(bad?'CHECK':'待测')}</span>
+      <span class="audit-pill ${ok?'ok':(bad?'bad':'')}">② 安全沙箱 ${ok?'PASS':(bad?'CHECK':'待测')}</span>
+      <span class="audit-pill ${ok?'ok':(bad?'bad':'')}">③ 3/3 路由命中 ${ok?'PASS (p1/p2/p4)':'待测'}</span>
+    </div>
+    <div class="buf-banner ${ok?'ok':(bad?'bad':'amber')}">${esc(routeAuditMsg)}</div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px">
+      <button class="btn-green${hl('audit_f5')}" onclick="runRouteAudit()">运行审计并应用路由 (F5)</button>
+      <button class="btn-ghost" onclick="$('dlgRoute').close()">关闭</button>
+    </div>`;
+}
+
+function clearRouteDraft(){routeCodeDraft='# 请在此编写 publish(send, tasks) 函数体\n';renderRouteModalBody();}
+function fillRouteStd(){routeCodeDraft='for role in ROLES:\n    send("task/" + role, tasks[role])';renderRouteModalBody();}
+function runRouteAudit(){
+  const raw=($('routeEditor')?.value??routeCodeDraft).replace(/\r\n/g,'\n');
+  routeCodeDraft=raw;
+  const lines=raw.split('\n').filter(l=>l.trim()&&!l.trim().startsWith('#'));
+  const dangerous=/\b(import|exec|eval|open|__import__|os|sys|subprocess)\b/.test(raw);
+  if(dangerous){
+    routeAuditState='fail';routeAuditMsg='安全沙箱拦截：检测到禁用关键字（import / exec / os 等），接单派工保持锁定！';
+    renderRouteModalBody();return;
+  }
+  const forLine=lines.find(l=>/^for\s+([A-Za-z_]\w*)\s+in\s+ROLES\s*:/.test(l));
+  if(!forLine){
+    routeAuditState='fail';routeAuditMsg='缺少顶格循环：请首行顶格编写 for role in ROLES:';
+    renderRouteModalBody();return;
+  }
+  const v=forLine.match(/^for\s+([A-Za-z_]\w*)\s+in\s+ROLES\s*:/)[1];
+  const bodyLines=lines.filter(l=>l!==forLine);
+  const hasIndent=bodyLines.some(l=>/^ {2,}/.test(l));
+  if(!hasIndent){
+    routeAuditState='fail';routeAuditMsg='缩进不足：循环体内必须缩进 4 空格调用 send(...)';
+    renderRouteModalBody();return;
+  }
+  const body=bodyLines.join('\n').replace(/\s+/g,' ');
+  const topicOk=new RegExp(`send\\(\\s*(?:["']task\\/["']\\s*\\+\\s*${v}|f["']task\\/\\{${v}\\}["'])\\s*,\\s*tasks\\[${v}\\]\\s*\\)`).test(body);
+  if(!topicOk){
+    routeAuditState='fail';routeAuditMsg=`路由拼接不符：应调用 send("task/" + ${v}, tasks[${v}]) 或 send(f"task/{${v}}", tasks[${v}])`;
+    renderRouteModalBody();return;
+  }
+  routeAuditState='pass';
+  routeAuditMsg='审计通过 · 沙箱命中 task/p1、task/p2、task/p4 (3/3) · 已解锁 3 号接单派工！';
+  renderRouteModalBody();
+  toast('F5 路由审计 PASS · 3/3 路由命中！');
+  if(curStep().r===3&&curStep().ev==='audit_f5'){
+    setTimeout(()=>{$('dlgRoute').close();performStep('audit_f5');},550);
+  }
+}
+
+// ── 弹窗 3：3 号 接单大屏（复刻 order.html） ─────────────────────────────────
+function openOrderModal(){
+  renderOrderModalBody();
+  $('dlgOrder').showModal();
+}
+function renderOrderModalBody(){
+  const st=deriveState();
+  const stageIdx=st.archived?4:(st.dispatched?(st.receiptCount===3?3:2):(st.staged?1:0));
+  const flow=['班前点检','紧急插单','三岗签收','生产执行','结单归档'];
+  const cn={offline:'待回执',ready:'在线',received:'已送达',confirmed:'已确认'};
+  $('dlgOrderBody').innerHTML=`
+    <div class="order-flow">${flow.map((f,i)=>`<div class="of-step ${i<stageIdx?'done':(i===stageIdx?'cur':'')}">${i+1}. ${f}</div>`).join('')}</div>
+    ${!st.routeReady?'<div class="lock-banner" style="margin-top:0;margin-bottom:10px">🔒 路由联锁生效：请先在 3 号主界面点击「现场编程」通过 F5 审计，接单派工按钮已禁用</div>':''}
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-bottom:12px">
+      <div class="kv" style="padding:12px">
+        <div class="k">当前维修配料工单</div>
+        <div style="font-size:24px;font-weight:800;font-family:var(--mono);margin:4px 0">${ORDER_ID} <span class="badge-batch">${st.staged||st.dispatched||st.archived?BATCH_ID:'待调单'}</span></div>
+        <div style="font-size:13px;color:var(--gold);margin-bottom:6px">物料清单：M4 × 20、M5 × 28 各 1 颗</div>
+        <div style="font-size:12px;color:var(--muted)">路由状态：${st.routeReady?'<b style="color:var(--green)">F5 审计通过 (3/3)</b>':'<b style="color:var(--red)">未审计锁定</b>'}</div>
+      </div>
+      <div class="kv" style="padding:12px">
+        <div class="k">三岗签收回执 (${st.receiptCount} / 3)</div>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:13px">
+          <div>1 号 · 来料建档：<b style="color:${st.signs.p1==='confirmed'?'var(--green)':'var(--gold)'}">${cn[st.signs.p1]}</b></div>
+          <div>2 号 · 视觉复核：<b style="color:${st.signs.p2==='confirmed'?'var(--green)':'var(--gold)'}">${cn[st.signs.p2]}</b></div>
+          <div>4 号 · 孪生追溯：<b style="color:${st.signs.p4==='confirmed'?'var(--green)':'var(--gold)'}">${cn[st.signs.p4]}</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary${hl('stage_order')}" ${!st.routeReady||st.staged||st.dispatched||st.archived?'disabled':''} onclick="orderKeyAction('N')">调出订单 WX017 (N)</button>
+      <button class="btn-green${hl('dispatch')}" ${!st.routeReady||!st.staged?'disabled':''} onclick="orderKeyAction('Enter')">接单并派工 (Enter)</button>
+      <button class="btn-gold${hl('finish')}" ${!st.dispatched?'disabled':''} onclick="orderKeyAction('ShiftR')">结束派工 / 结单归档 (Shift+R)</button>
+    </div>
+    <div style="font-size:11px;color:var(--dim)">快捷键与电脑版 order.html 完全一致：<b>N</b> 调单 · <b>Enter</b> 确认派工 · <b>Shift+R</b> 结束派工归档（派工不驱动电机）</div>`;
+}
+function orderKeyAction(k){
+  const s=curStep();
+  if(k==='N'&&s.ev==='stage_order'){performStep('stage_order');renderOrderModalBody();return;}
+  if(k==='Enter'&&s.ev==='dispatch'){$('dlgOrder').close();performStep('dispatch');return;}
+  if(k==='ShiftR'&&s.ev==='finish'){$('dlgOrder').close();performStep('finish');return;}
+  toast('当前步骤不是该操作（当前：'+s.r+' 号 · '+s.a+'）');
+}
+
+// ── 弹窗 4：4 号 工位孪生 ───────────────────────────────────────────────────
+function openTwinModal(){
+  const st=deriveState();
+  $('dlgTwinBody').innerHTML=`
+    <div style="margin-bottom:8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:12px;color:var(--muted)">
+      <span>映射产线：<b>factory/sorter01</b> · 实时订阅 view / state / twin/vision</span>
+      <span>本地事件 <b>${st.totalEvents}</b> · 待传 <b>${st.pendingEvents}</b> · 云端 <b>${st.cloudEvents}</b></span>
+    </div>
+    <div class="p2-canvas-wrap">${conveyorSvg(st,true)}</div>
+    <div class="kv-grid c4" style="margin-top:8px">
+      <div class="kv"><div class="k">入料舵机</div><div class="v ok">${st.feedState}</div></div>
+      <div class="kv"><div class="k">传送带</div><div class="v ${st.beltRun?'ok':'idle'}">${st.beltRun?'正转运行':'已停'}</div></div>
+      <div class="kv"><div class="k">双滚筒</div><div class="v ${st.rollerRun?'ok':'idle'}">${st.rollerRun?st.curDuty+'% / '+st.curPps+'pps':'已停'}</div></div>
+      <div class="kv"><div class="k">云同步通道</div><div class="v ${st.syncPaused?'warn':(st.syncOn?'ok':'idle')}">${st.syncPaused?'暂停缓冲':(st.syncOn?'实时上云':'未开启')}</div></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      ${curStep().ev==='open_twin'?`<button class="btn-green focus-ring" onclick="$('dlgTwin').close();performStep('open_twin')">确认工位孪生就绪</button>`:''}
+      <button class="btn-ghost" onclick="$('dlgTwin').close()">关闭</button>
+    </div>`;
+  $('dlgTwin').showModal();
+}
+
+// ── 弹窗 5：4 号 只读查账终端 SQL（复刻 assist.py） ─────────────────────────
+function openSqlModal(){
+  renderSqlModalBody();
+  $('dlgSql').showModal();
+}
+function renderSqlModalBody(){
+  const banner=`┌──────────────────────────────────────────────────────────────────────────┐
+│  边缘台账只读审计  ·  READ-ONLY LEDGER AUDIT  ·  WX017 / B01            │
+├──────────────────────────────────────────────────────────────────────────┤
+│  连接对象 : db（SQLite URI mode=ro + PRAGMA query_only=ON + authorizer） │
+│  数据表   : events (t, kind, data, sent, ts)                             │
+│  期望结果 : S01 → 4/0（4条/待传0）· S02 → 3/3 · S03 → 4/4                │
+└──────────────────────────────────────────────────────────────────────────┘
+READ ONLY | /home/cajiuser/SorterPi/sorter/edge.sqlite`;
+  $('dlgSqlBody').innerHTML=`
+    <div class="sql-term">${esc(banner)}</div>
+    <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
+      <input type="text" id="sqlCmdIn" value="${esc(sqlInput)}" oninput="sqlInput=this.value" style="flex:1;min-width:240px;font-family:var(--mono);font-size:12px">
+      <button class="btn-primary${hl('sql_audit',!sqlRanOk)}" onclick="runSqlAudit()">执行只读 SQL</button>
+      <button class="btn-sm btn-ghost" onclick="sqlInput='DELETE FROM events';renderSqlModalBody();runSqlAudit()">试测写拦截</button>
+    </div>
+    <div id="sqlOutBox">${sqlOutputHtml||'<div class="sql-out" style="color:var(--dim)">提示：直接点击「执行只读 SQL」查询 B01 各试次条数与待传数</div>'}</div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      ${curStep().ev==='sql_audit'?`<button class="btn-green${sqlRanOk?' focus-ring':''}" ${sqlRanOk?'':'disabled'} onclick="$('dlgSql').close();performStep('sql_audit')">确认 4/0、3/3、4/4 无误，完成只读查账</button>`:''}
+      <button class="btn-ghost" onclick="$('dlgSql').close()">关闭</button>
+    </div>`;
+}
+function runSqlAudit(){
+  const q=($('sqlCmdIn')?.value||sqlInput).trim();
+  sqlInput=q;
+  if(/\b(insert|update|delete|drop|alter|create|replace)\b/i.test(q)){
+    sqlOutputHtml=`<div class="sql-out" style="color:var(--red)">sqlite3.DatabaseError: not authorized (SQLITE_DENY)<br>只读审计连接已强制开启 mode=ro + query_only=ON，禁止任何写操作！</div>`;
+    renderSqlModalBody();return;
+  }
+  const st=deriveState();
+  const rowsHtml=st.rows.map(r=>`<tr><td>${r.ticket}</td><td>${r.evCnt}</td><td style="color:${r.pend?'var(--amber)':'var(--green)'};font-weight:800">${r.pend}</td></tr>`).join('');
+  sqlOutputHtml=`<div class="sql-out">
+    <div style="color:var(--green);margin-bottom:6px">&gt;&gt;&gt; db.execute("${esc(q)}").fetchall()</div>
+    <table class="ledger-table"><thead><tr><th>t (试次编号)</th><th>count(*) (记录条数)</th><th>sum(1-sent) (待传条数)</th></tr></thead><tbody>${rowsHtml||'<tr><td colspan="3">0 rows</td></tr>'}</tbody></table>
+    <div style="margin-top:6px;color:var(--gold)">合计：本地 ${st.totalEvents} 条 · 已上云 ${st.cloudEvents} 条 · 待传 ${st.pendingEvents} 条</div>
+  </div>`;
+  if(st.rows.length===3&&st.rows[0].evCnt===4&&st.rows[1].evCnt===3&&st.rows[2].evCnt===4) sqlRanOk=true;
+  renderSqlModalBody();
+}
+
+// ── 弹窗 6：1 号 WPS 核差对照表 ─────────────────────────────────────────────
+function openWpsModal(){
+  const st=deriveState();
+  $('dlgWpsBody').innerHTML=`
+    <div class="buf-banner ok">已按电脑版格式生成三件核差文本（已复制到剪贴板），请核对 WPS 公式与差值为 0：</div>
+    <table class="ledger-table" style="margin-bottom:10px">
+      <thead><tr><th>A (规格)</th><th>B (订单需求)</th><th>C (COUNTIFS 实收相符)</th><th>D (=B-C 核差)</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr class="row-ok"><td>M4</td><td>1</td><td>1</td><td><b>0</b></td><td>S01 落点一致</td></tr>
+        <tr class="row-ok"><td>M5</td><td>1</td><td>1</td><td><b>0</b></td><td>S03 落点一致</td></tr>
+        <tr class="row-iso"><td>M3</td><td>0</td><td>0</td><td><b>0</b></td><td>S02 隔离未投料，不计入交付</td></tr>
+      </tbody>
+    </table>
+    <div class="wps-box" style="margin-top:0">
+      <div class="t">WPS 核差公式</div>
+      <code>C2: =COUNTIFS(B$7:B$9,A2,C$7:C$9,"相符",D$7:D$9,1) &nbsp;&nbsp; D2: =B2-C2</code>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      ${curStep().ev==='wps_audit'?`<button class="btn-green focus-ring" onclick="$('dlgWps').close();performStep('wps_audit')">确认 WPS 核差为 0</button>`:''}
+      <button class="btn-ghost" onclick="$('dlgWps').close()">关闭</button>
+    </div>`;
+  try{
+    const tsv=st.rows.map(r=>`${r.ticket}\t${r.spec}\t${r.iso?'隔离':'相符'}\t${r.iso?0:1}`).join('\n');
+    navigator.clipboard?.writeText(tsv).catch(()=>{});
+  }catch{}
+  $('dlgWps').showModal();
+}
+
+// ── 弹窗 7：全链路工艺履历卡 + 真实 SHA-256（复刻 trace_card.py） ────────────
+async function openTraceModal(idx){
+  const st=deriveState(), r=st.rows[idx];
+  if(!r) return;
+  const payload={order:ORDER_ID,batch:BATCH_ID,ticket:r.ticket,job:r.hasJob?r.spec:null,vision:r.hasVis?{spec:r.vSpec,conf:r.conf,mm:r.vMm}:null,machine:r.hasMac?{duty:r.duty,pps:r.pps}:null,result:r.result};
+  const canonical=JSON.stringify(payload);
+  let digest='计算中…';
+  try{
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical));
+    digest=Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,'0')).join('');
+  }catch{digest='sha256-offline-sim-'+r.id.toLowerCase();}
+  window._lastTrace={payload,digest};
+  $('dlgTraceBody').innerHTML=`
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px">
+      <div><div style="font-size:11px;color:var(--green);font-family:var(--mono)">ONE ITEM · ONE CODE · END-TO-END QUALITY TRACE</div><div style="font-size:13px;color:var(--muted)">订单 ${ORDER_ID} · 票号 <b style="color:var(--text);font-family:var(--mono)">${r.ticket}</b></div></div>
+      <span class="badge-batch">${r.status} · 节点 ${r.evCnt}/${r.iso?3:4}</span>
+    </div>
+    <div class="trace-tl">
+      <div class="trace-node ${r.hasJob?'':'miss'}" data-idx="1"><b>1 号 · 卡尺基准建单</b><div style="font-size:12px;color:var(--muted);margin-top:3px">${r.hasJob?('基准规格 '+r.spec+' · 已建档'):'待建单'}</div></div>
+      <div class="trace-node ${r.hasVis?'':'miss'}" data-idx="2"><b>2 号 · YOLO 视觉复核</b><div style="font-size:12px;color:var(--muted);margin-top:3px">${r.hasVis?(`识别 ${r.vSpec} · 置信度 ${(r.conf*100).toFixed(1)}% · 实测 ${r.vMm} mm`):'待视觉复核'}</div></div>
+      <div class="trace-node ${r.hasMac?'':'miss'}" data-idx="3"><b>3 号 · U4 设备采集</b><div style="font-size:12px;color:var(--muted);margin-top:3px">${r.hasMac?(`占空比 ${r.duty}% · 编码器脉冲 ${r.pps} pps`):(r.iso?'本件为 M3 隔离件，未投料无设备采集':'待设备采样')}</div></div>
+      <div class="trace-node ${r.hasRes?'':'miss'}" data-idx="4"><b>1 号 · 实物落点与判定</b><div style="font-size:12px;color:var(--muted);margin-top:3px">${r.hasRes?(`实收结果：${r.result} · ${r.status}`):'待实物结单'}</div></div>
+    </div>
+    <div style="font-size:12px;font-weight:700;margin:8px 0 4px">SHA-256 完整性校验码 <span style="color:var(--green);font-weight:600">· 指纹一致</span></div>
+    <div class="sha-box">${digest}</div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+      <button class="btn-sm btn-green" onclick="downloadTrace('json')">导出追溯报告 (JSON)</button>
+      <button class="btn-sm btn-ghost" onclick="$('dlgTrace').close()">关闭</button>
+    </div>`;
+  $('dlgTrace').showModal();
+}
+function downloadTrace(fmt){
+  if(!window._lastTrace) return;
+  const blob=new Blob([JSON.stringify(window._lastTrace,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='trace_'+window._lastTrace.payload.ticket.replace(/\//g,'_')+'.'+fmt;a.click();
+  toast('已导出单件追溯报告 JSON');
+}
+
+// ── 弹窗 8 & 9：F8 联机监控 + 端到端联机自检 ─────────────────────────────────
+function openGuardModal(){
+  const st=deriveState();
+  const cards=[
+    ['1 号 来料建档','在线','ok'],['2 号 视觉复核','在线','ok'],['3 号 派工采集','在线','ok'],['4 号 云端追溯','在线','ok'],
+    ['树莓派台账','在线','ok'],['消息服务器','已登录','ok'],['消息往返','12 ms','ok'],['阿里云 · 4 号',st.syncPaused?'已暂停':(st.syncOn?'在线':'未开启'),st.syncOn?'ok':'warn']
+  ];
+  $('dlgGuardBody').innerHTML=`
+    <div class="kv-grid c4" style="margin-bottom:10px">${cards.map(([k,v,t])=>`<div class="kv"><div class="k">${k}</div><div class="v ${t}">${v}</div></div>`).join('')}</div>
+    <div class="buf-banner ok">联机检查正常 · 4/4 岗在线 · 当前在途：${st.activeRow?st.activeRow.ticket:'无在途件'} · 待回执 0 条</div>
+    <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn-ghost" onclick="$('dlgGuard').close()">关闭</button></div>`;
+  $('dlgGuard').showModal();
+}
+function openSelfcheckModal(){
+  const st=deriveState();
+  const lines=[
+    '[1/5] TCP 8883 连通性 (192.168.50.20:8883) ....... PASS (1.4 ms)',
+    '[2/5] TLS 1.3 强校验 & IP-SAN 匹配 ............... PASS (CN=sorter-pi)',
+    '[3/5] MQTT 角色鉴权 (user=p'+role+') .................... PASS (rc=0)',
+    '[4/5] ACL 发布/订阅权限 & LWT 遗嘱 ................ PASS (sys/status/#)',
+    '[5/5] 树莓派 Edge 心跳 & 派工链路 ................. '+(st.routeReady?'PASS (L6 四岗正常)':'PASS (L5 待 3 号 F5 审计)')
+  ];
+  $('dlgSelfcheckBody').innerHTML=`
+    <div class="sql-term" style="color:#7CE3BA">${lines.join('\n')}</div>
+    <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn-green" onclick="$('dlgSelfcheck').close()">全部 PASS · 关闭</button></div>`;
+  $('dlgSelfcheck').showModal();
+}
+
+// ── P2 手写代码校验（4 题真实判题） ─────────────────────────────────────────
+function resetP2Blank(){
+  p2CodeDraft=`def scale(mm, pixels):\n    # ① 已知标尺长度和像素距离，返回毫米/像素\n    pass\n\ndef verify(name, mm, width):\n    # ② 排除未知型号、无效宽度和超宽目标；ranges 左闭右开\n    pass\n\ndef trigger(hits, locked):\n    # ③ 连续三帧且尚未锁定才允许发出一次指令\n    pass\n\ndef infer(model, frame):\n    # ④ model.predict，imgsz=960, conf=0.22, iou=0.55, verbose=False，返回首个结果\n    pass`;
+  p2ReadyCount=0;p2CodeMsg='已还原比赛版空白模板，请补全 4 个函数并按 F5 校验';
+  render();
+}
+function fillP2Answer(){
+  p2CodeDraft=`def scale(mm, pixels):\n    return mm / pixels\n\ndef verify(name, mm, width):\n    if name not in ranges or not 0 < width <= max_width:\n        return False\n    low, high = ranges[name]\n    return low <= mm < high\n\ndef trigger(hits, locked):\n    return hits >= 3 and not locked\n\ndef infer(model, frame):\n    return model.predict(frame, imgsz=960, conf=0.22, iou=0.55, verbose=False)[0]`;
+  if($('p2CodeArea')) $('p2CodeArea').value=p2CodeDraft;
+  checkP2Code(p2CodeDraft);
+}
+function checkP2Code(forced){
+  const raw=(typeof forced==='string'?forced:($('p2CodeArea')?.value??p2CodeDraft));
+  p2CodeDraft=raw;
+  const src=raw.replace(/\s+/g,'');
+  const ok=[];
+  if(/defscale\(mm,pixels\):.*returnmm\/pixels/.test(src)) ok.push('scale');
+  if(/defverify\(name,mm,width\):.*low<=mm<high/.test(src)) ok.push('verify');
+  if(/deftrigger\(hits,locked\):.*hits>=3andnotlocked/.test(src)) ok.push('trigger');
+  if(/definfer\(model,frame\):.*model\.predict\(frame,imgsz=960,conf=0\.22,iou=0\.55,verbose=False\)\[0\]/.test(src)) ok.push('infer');
+  p2ReadyCount=ok.length;
+  p2CodeMsg=ok.length===4?'全部通过 4/4 (scale, verify, trigger, infer) · F5 校验成功！':`当前通过 ${ok.length}/4（已通过：${ok.join(', ')||'无'}），请检查未通过函数`;
+  toast(p2CodeMsg);
+  render();
+}
+function handleCodeTab(e,kind){
+  if(e.key==='Tab'){
+    e.preventDefault();
+    const el=e.target, s=el.selectionStart, end=el.selectionEnd;
+    el.value=el.value.slice(0,s)+'    '+el.value.slice(end);
+    el.selectionStart=el.selectionEnd=s+4;
+    if(kind==='route') routeCodeDraft=el.value; else p2CodeDraft=el.value;
+  }
+}
+function toggleP2Timer(){p2TimerRun=!p2TimerRun;render();}
+
+// ── 主渲染函数 ──────────────────────────────────────────────────────────────
 function render(){
-const s=current(),i=s.part,me=role===s.r,ok=me&&(!s.tab||s.tab===tab),closed=done('resume'),paused=done('pause')&&!closed;
-const count=[0,1,2].map(j=>['job','vision','machine','result'].filter(e=>done(e,j)).length),total=count.reduce((a,b)=>a+b),wait=paused?total-4:0;
-let belt=i>=0&&((done('belt',i)&&!done('halt',i))||(done('transport',i)&&!done('stop',i))),roll=i>=0&&done('roller',i)&&!done('stop',i);
-let html=`<section class="hero"><div class="row"><b class="mint">${n===N?'演练完成':s.r+' 号 · '+roles[s.r]}</b><small>${n} / ${N} 步</small></div><div class="track"><div style="width:${n/N*100}%"></div></div><h2>${n===N?'本地 11 条 · 待传 0 条':(i>=0?'S0'+(i+1)+'　':'')+s.a}</h2><p class="sub">${s.h||'M4、M5 各交付一件，M3 隔离。'}</p>${n<N&&!me?(room?'<p class="mint">等 '+s.r+' 号操作，当前为 '+role+' 号</p>':+mode.value?btn('代演队友，进入我的下一步','skip()','go'):btn('切到 '+s.r+' 号','choose('+s.r+')','go')):''}</section>`;
-html+='<nav>'+roles.map((a,k)=>k?btn(k+' 号<br>'+a,'choose('+k+')',role===k?'on':''):'').join('')+'</nav>';
-html+=`<section><div class="row"><h2>${['','卡尺与实收','视觉与设备','调度台','工位孪生'][role]}</h2><span class="badge">${i<0?'B01':'B01/S0'+(i+1)+'/1'} · 模拟</span></div>`;
-if(role===2){
-html+='<div class="buttons">'+['视觉台','设备台'].map((t,j)=>btn(j?'设备台 · 8787':'视觉台 · 检测',"switchTab('"+t+"')",tab===t?'on':'')).join('')+'</div>';
-if(me&&!ok)html+='<div class="hint">请先切到上面的「'+s.tab+'」</div>';
-if(tab==='视觉台')html+=view(i)+'<div class="sub">'+(done('camera')?'模拟相机在线':'等待打开实时相机')+'　'+(i>=0&&done('vision',i)?(i===1?'人工隔离':'稳定识别 · 3 帧'):'')+'</div>';
-else{
-html+='<div class="row"><b>分拣机 · 单板操作台</b><small>U4 '+(done('connected')?'已连接':'未连接')+'</small></div>';
-for(const [title,state,buttons] of [['01　出料滚筒',roll?'运转中':'已停',['启动 / 调速','停止滚筒']],['02　入料舵机','已卸力',['点动','连续转动','卸力']],['03　传送带电机',belt?'正转中':'已停',['正转','反转','停止电机']]]){
-html+='<div class="panel"><div class="row"><b>'+title+'</b><small>'+state+'</small></div><div class="buttons" style="margin-top:8px">'+buttons.map(t=>device(t)).join('')+'</div></div>'
-}
-html+='<div class="buttons">'+device('一键启动三路')+device('全部停止')+'</div>'
-}
-}
-function device(t){return ok&&s.a===t?btn(t,'act('+n+')','on focus'):btn(t,"toast('按上方步骤练习，其他操作不改变模拟状态')",t==='全部停止'?'danger':'dim')}
-if(role===1){
-html+='<div class="panel">'+(i>=0&&done('measure',i)?'卡尺基准　<b>'+samples[i]+'</b>':'订单　M4 × 20 mm　/　M5 × 28 mm')+'</div>'
-if(me&&['job','result'].includes(s.event)){
-const job=s.event==='job',v=job?['M4','M3','M5'][i]:['M4 盒','未投料','M5 盒'][i];
-html+='<select style="width:100%" id="choice" data-ok="'+v+'"><option value="">选择'+(job?'卡尺规格':'实收结果')+'</option>'+(job?['M3','M4','M5','M6']:['M4 盒','M5 盒','M6 盒','未投料']).map(a=>'<option>'+a+'</option>').join('')+'</select>'
-}}
-if(role===3)html+=`<div class="panel"><b>WX017　维修配料</b><p>签收 ${Math.min(3,Math.max(0,n-2))} / 3　·　${n===N?'已结单':n>=2?'已派工':'待派工'}</p><p class="sub">1 号 ${n>=3?'✓':'…'}　2 号 ${n>=4?'✓':'…'}　4 号 ${n>=5?'✓':'…'}</p></div><div class="row"><b>U4 模拟采样</b><span>${roll?'PWM 32% · 86 pps':'空闲 · 0 pps'}</span></div>`
-if(role===4)html+=view(i)+`<div class="row"><b>${paused?'云同步已暂停':done('online')?'云同步开启':'未开启同步'}</b><span>本地 ${total}　待传 ${wait}</span></div>`
-if(ok&&!(role===2&&tab==='设备台'&&s.tab&&s.a!=='连接'))html+=btn(s.a,'act('+n+')','go focus')
-if(me&&s.s)html+='<div class="panel"><small>现场可以这样说</small><p>“'+s.s+'”</p></div>'
-html+='</section><section><div class="row"><h2>逐件台账</h2><small>已确认 '+(total-wait)+' / '+total+'</small></div><table><tr><th>试次</th><th>状态</th><th>记录</th><th>待传</th></tr>'+count.map((c,j)=>'<tr><td>S0'+(j+1)+'</td><td>'+(done('result',j)?['M4 盒','未投料','M5 盒'][j]:done('machine',j)?'待验收':done('vision',j)?(j===1?'待隔离':'待分拣'):c?'待视觉':'待开单')+'</td><td>'+c+'</td><td>'+(paused&&j?c:0)+'</td></tr>').join('')+'</table></section>'
-html+='<details><summary>操作记录 · '+n+' 步</summary>'+steps.slice(0,n).reverse().map(a=>'<p>'+a.r+' 号　'+a.a+'</p>').join('')+'</details>'
-app.innerHTML=html;net()
-}
-function net(){
-const present=Object.values(peers).filter(x=>Date.now()-x.time<15000).map(x=>x.role)
-$('network').textContent=room?'房间 '+room+' · '+(online?'在线岗位 '+[...new Set([role,...present])].sort().join(' / '):'连接中，暂缓操作'):''
-mode.hidden=!!room
-}
-let pulse,topic;
-function send(){if(online&&client?.connected)client.publish(topic,JSON.stringify([myid,n,role]),{qos:0,retain:false})}
-function leave(){
-clearInterval(pulse);online=false;room='';peers={};if(client)client.end(true);client=null;
-rooms.close();$('share').innerHTML='';try{history.replaceState(null,'',location.pathname)}catch{}init()
-}
-function join(v){
-v=v.trim().toUpperCase();if(!/^[A-F0-9]{8}$/.test(v))return alert('请填写 8 位房间号，仅含 0–9、A–F')
-if(location.protocol==='file:')return alert('联排请用 GitHub 网页链接打开')
-if(!window.mqtt)return alert('联排模块未加载，请联网刷新。')
-leave();room=v;role=2;n=Number(read(room))||0;topic='wx017-practice/2026b/'+room;
-history.replaceState(null,'','#'+room);code.value=room;
-$('share').innerHTML='<b>当前房间 '+room+'</b> '+btn('复制邀请链接','copyRoom()')
-const c=client=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'wxp'+myid,clean:true,connectTimeout:9000,reconnectPeriod:3500,keepalive:20,queueQoSZero:false})
-c.on('connect',()=>c.subscribe(topic,(err,g)=>{if(client===c&&!err&&g?.[0]?.qos===0){online=true;send();net()}}))
-c.on('close',()=>{if(c===client){online=false;net()}})
-c.on('error',()=>{})
-c.on('message',(t,b)=>{
-if(c!==client||t!==topic||b.length>60)return
-try{const [id,k,r]=JSON.parse(b.toString());if(id===myid||typeof id!=='string'||!/^[A-F0-9]{8}$/.test(id)||!Number.isInteger(k)||k<0||k>N||![1,2,3,4].includes(r))return
-const fresh=!peers[id];peers[id]={role:r,time:Date.now()};if(k>n){n=k;save(room,n);render()}else net();if(fresh||k<n)send()
-}catch{}
-})
-pulse=setInterval(()=>{send();net()},4000);render()
-}
-async function copyRoom(){try{await navigator.clipboard.writeText(location.href);$('share').firstChild.textContent='链接已复制 · '+room}catch{prompt('复制链接',location.href)}}
-function init(){n=Number(read(''))||0;mode.value=read('mode')||'0';focusRole();render()}
-const answers=['mm / pixels','low <= mm < high','hits >= 3 and not locked','model.predict(frame, imgsz=960, conf=0.22, iou=0.55, verbose=False)[0]']
-$('solution').textContent=`def scale(mm, pixels):
-    return ${answers[0]}
+  const st=deriveState(), s=curStep();
+  // 顶部岗位按钮
+  $('roleTabs').innerHTML=[1,2,3,4].map(r=>{
+    const m=ROLE_META[r];
+    const need=guideOn&&n<N&&s.r===r&&r!==role;
+    return `<button class="role-tab ${m.cls} ${role===r?'active':''}" onclick="chooseRole(${r})">${m.code} ${m.short}${need?'<i class="dot-need"></i>':''}</button>`;
+  }).join('');
 
-def verify(name, mm, width):
-    if name not in ranges or not 0 < width <= max_width:
-        return False
-    low, high = ranges[name]
-    return ${answers[1]}
+  // 教练引导条
+  if(guideOn){
+    const me=s.r===role;
+    const jumpBtn=n<N&&!me?(room?`<span style="font-size:12px;color:var(--gold)">等待 ${s.r} 号队友操作…</span>`:(mode?`<button class="btn-sm btn-green" onclick="skipTeammates()">代演队友 → 进入我的下一步</button>`:`<button class="btn-sm btn-green" onclick="chooseRole(${s.r})">切到 ${s.r} 号 · ${ROLE_META[s.r].short}</button>`)):'';
+    const quickOpen=n<N&&me&&s.modal?`<button class="btn-sm btn-gold" onclick="openStepModal('${s.modal}',${s.r})">打开本步窗口</button>`:'';
+    $('coachMount').innerHTML=`<div class="coach-bar">
+      <div class="coach-main">
+        <div class="coach-top">
+          <span class="coach-pill">${n===N?'全部通关':('第 '+(n+1)+' / '+N+' 步 · '+s.r+' 号 '+ROLE_META[s.r].short)}</span>
+          <span class="coach-step">${n===N?'WX017 / B01 四岗全流程闭环完成':((s.part>=0?SAMPLES[s.part].id+' · ':'')+s.a)}</span>
+        </div>
+        <div class="coach-hint">${esc(s.h)}</div>
+        ${me&&s.s?`<div class="coach-say">口播参考：“${esc(s.s)}”</div>`:''}
+      </div>
+      <div class="coach-right">
+        <div class="coach-prog"><div style="width:${(n/N*100).toFixed(1)}%"></div></div>
+        <div class="coach-acts">${jumpBtn}${quickOpen}</div>
+      </div>
+    </div>`;
+  } else {
+    $('coachMount').innerHTML='';
+  }
 
-def trigger(hits, locked):
-    return ${answers[2]}
+  // 主 HMI 窗口
+  const top=renderCommonTop(st,role);
+  let body='';
+  if(role===1) body=renderP1Left(st);
+  else if(role===2) body=renderP2Workspace(st);
+  else if(role===3) body=renderP3Left(st);
+  else body=renderP4Left(st);
 
-def infer(model, frame):
-    return ${answers[3]}`
-$('quiz').innerHTML=['scale · 毫米 / 像素','verify · 长度左闭右开','trigger · 满三帧且未锁定','infer · 推理 960 / 0.22 / 0.55'].map((a,i)=>'<label>'+a+'<textarea autocapitalize="off" spellcheck="false" id="q'+i+'" rows="'+(i===3?3:1)+'" placeholder="填写 return 后面的内容"></textarea></label>').join('')
-function check(){let k=0;answers.forEach((a,i)=>{let el=$('q'+i),ok=el.value.replace(/^return\s+/,'').replace(/\s/g,'')===a.replace(/\s/g,'');el.style.borderColor=ok?'green':'red';k+=Number(ok)});$('score').textContent=k+' / 4'}
-$('list').innerHTML=steps.map(x=>'<li>'+x.r+' 号 · '+x.a+'</li>').join('')
-init()
-if(location.protocol==='https:'){
-let js=document.createElement('script');js.src='mqtt.min.js';document.head.append(js)
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('cache').textContent='单人离线可用 · v1').catch(()=>$('cache').textContent='离线缓存未完成')
-if(/^#[a-f0-9]{8}$/i.test(location.hash)){code.value=location.hash.slice(1);rooms.showModal()}
-}else $('cache').textContent='本地单人版'
-</script></html>
+  $('appMount').innerHTML=`${top.guardHtml}<div class="hmi-win">${top.headerHtml}${top.stepHtml}${top.kpiHtml}${body}${renderAlarmBar(st)}</div>`;
+  updateNetBadge();
+}
 
+function openStepModal(m,r){
+  if(m==='route') openRouteModal();
+  else if(m==='order') openOrderModal();
+  else if(m==='sign') openSignModal(r);
+  else if(m==='twin') openTwinModal();
+  else if(m==='sql') openSqlModal();
+  else if(m==='wps') openWpsModal();
+}
+
+// ── 全局键盘快捷键（1:1 复刻电脑端：F5 / F8 / Ctrl+G / N / Enter / Shift+R / Esc）
+document.addEventListener('keydown',e=>{
+  if(e.key==='F8'){e.preventDefault();openGuardModal();return;}
+  if(e.key==='F5'){
+    if($('dlgRoute').open){e.preventDefault();runRouteAudit();return;}
+    if(role===2&&p2Tab==='视觉台'&&p2Sub==='代码'){e.preventDefault();checkP2Code();return;}
+  }
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='g'&&$('dlgRoute').open){
+    e.preventDefault();routeFoldOpen=!routeFoldOpen;renderRouteModalBody();return;
+  }
+  if($('dlgOrder').open){
+    if(e.key.toLowerCase()==='n'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();orderKeyAction('N');return;}
+    if(e.key==='Enter'){e.preventDefault();orderKeyAction('Enter');return;}
+    if(e.shiftKey&&e.key.toLowerCase()==='r'){e.preventDefault();orderKeyAction('ShiftR');return;}
+  }
+  if(e.key==='Escape'&&role===2&&p2Tab==='设备台'&&!document.querySelector('dialog[open]')){
+    if(curStep().ev==='all_stop'){e.preventDefault();performStep('all_stop');}
+  }
+});
+
+// ── 多人联排（兼容原 EMQX WebSocket 房间协议） ──────────────────────────────
+function openRooms(){$('dlgRooms').showModal();}
+function updateNetBadge(){
+  const nb=$('netBadge');
+  if(!room){nb.hidden=true;$('modeSel').hidden=false;return;}
+  nb.hidden=false;$('modeSel').hidden=true;
+  const present=Object.values(peers).filter(x=>Date.now()-x.time<15000).map(x=>x.role);
+  const all=[...new Set([role,...present])].sort().map(x=>x+'号').join(' / ');
+  nb.textContent='房间 '+room+' · '+(mqttOnline?('在线: '+all):'连接中…');
+}
+function sendRoomState(){
+  if(mqttOnline&&mqttClient&&mqttClient.connected){
+    mqttClient.publish(mqttTopic,JSON.stringify([myid,n,role]),{qos:0,retain:false});
+  }
+}
+function leaveRoom(){
+  clearInterval(mqttPulse);mqttOnline=false;room='';peers={};
+  if(mqttClient){try{mqttClient.end(true)}catch{}}
+  mqttClient=null;$('dlgRooms').close();$('roomShareBox').innerHTML='';
+  try{history.replaceState(null,'',location.pathname)}catch{}
+  initApp();
+}
+function joinRoom(val){
+  const v=String(val||'').trim().toUpperCase();
+  if(!/^[A-F0-9]{8}$/.test(v)) return alert('请填写 8 位房间号（0-9、A-F）');
+  if(location.protocol==='file:') return alert('多人联排请通过 GitHub Pages 网址打开');
+  if(!window.mqtt) return alert('联排组件加载中，请稍候重试或刷新页面');
+  leaveRoom();
+  room=v;role=role||2;n=Number(lsGet('step_'+room))||0;
+  mqttTopic='wx017-practice/2026c/'+room;
+  try{history.replaceState(null,'','#'+room)}catch{}
+  $('roomCodeIn').value=room;
+  $('roomShareBox').innerHTML=`<b>已进入房间 ${room}</b> <button class="btn-sm btn-primary" onclick="copyRoomLink()">复制邀请链接</button>`;
+  const c=mqttClient=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'wxp3_'+myid,clean:true,connectTimeout:9000,reconnectPeriod:3500,keepalive:20,queueQoSZero:false});
+  c.on('connect',()=>c.subscribe(mqttTopic,(err)=>{if(mqttClient===c&&!err){mqttOnline=true;sendRoomState();updateNetBadge();}}));
+  c.on('close',()=>{if(mqttClient===c){mqttOnline=false;updateNetBadge();}});
+  c.on('error',()=>{});
+  c.on('message',(t,b)=>{
+    if(c!==mqttClient||t!==mqttTopic||b.length>80) return;
+    try{
+      const [id,k,r]=JSON.parse(b.toString());
+      if(id===myid||!Number.isInteger(k)||k<0||k>N||![1,2,3,4].includes(r)) return;
+      const fresh=!peers[id];peers[id]={role:r,time:Date.now()};
+      if(k>n){n=k;lsSet('step_'+room,n);render();}else updateNetBadge();
+      if(fresh||k<n) sendRoomState();
+    }catch{}
+  });
+  mqttPulse=setInterval(()=>{sendRoomState();updateNetBadge();},4000);
+  render();
+}
+async function copyRoomLink(){
+  try{await navigator.clipboard.writeText(location.href);toast('联排链接已复制：'+room);}
+  catch{prompt('复制邀请链接',location.href);}
+}
+
+// ── 初始化与时钟 ────────────────────────────────────────────────────────────
+function initApp(){
+  mode=Number(lsGet('mode'))||0;
+  $('modeSel').value=String(mode);
+  n=Number(lsGet('step_'))||0;
+  if(n>N) n=0;
+  focusRoleForStep();
+  $('stepListOl').innerHTML=STEPS.map((x,i)=>`<li><b>${x.r} 号</b> · ${esc(x.a)}</li>`).join('');
+  render();
+}
+$('modeSel').onchange=()=>{
+  mode=Number($('modeSel').value)||0;
+  lsSet('mode',mode);focusRoleForStep();render();
+};
+setInterval(()=>{
+  const el=$('liveClock');if(el) el.textContent=nowClock();
+  if(p2TimerRun&&p2TimerSec>0){p2TimerSec--;if(role===2&&p2Tab==='视觉台')render();}
+},1000);
+
+initApp();
+
+// 加载离线联排模块与 Service Worker
+if(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'){
+  const js=document.createElement('script');js.src='mqtt.min.js';document.head.append(js);
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
+      .then(()=>$('cacheStatus').textContent='单人离线可用 · HMI v3')
+      .catch(()=>$('cacheStatus').textContent='离线缓存未启用');
+  }
+  if(/^#[a-f0-9]{8}$/i.test(location.hash)){$('roomCodeIn').value=location.hash.slice(1);openRooms();}
+}else{
+  $('cacheStatus').textContent='本地单人预览版';
+}
+</script>
+</body>
+</html>
