@@ -1,4 +1,4 @@
-const cacheName='wx017-hmi-v3';
+const cacheName='wx017-hmi-v4';
 self.oninstall=e=>e.waitUntil(
   caches.open(cacheName).then(c=>c.addAll(['./','./index.html','./mqtt.min.js'])).then(()=>self.skipWaiting())
 );

@@ -295,20 +295,34 @@ dialog::backdrop{background:rgba(5,9,15,.78);backdrop-filter:blur(2px)}
 .sim-footer summary{cursor:pointer;color:var(--muted);font-weight:700}
 
 /* 响应式：手机和平板 */
+.order-cols{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-bottom:12px}
 @media(max-width:980px){
   .workspace,.p2-grid{grid-template-columns:1fr}
   .u4-grid{grid-template-columns:1fr}
-  .kpi-grid,.buf-tiles{grid-template-columns:1fr}
   .kv-grid.c4{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:640px){
-  .sim-shell{padding:6px 6px 24px}
+  .sim-shell{padding:5px 6px 28px}
+  .hmi-win{padding:8px}
   .steps-grid,.order-flow{grid-template-columns:repeat(5,1fr);gap:3px}
-  .step-name,.of-step{font-size:10px}
-  .form-row{grid-template-columns:1fr}
-  .hdr-h1{font-size:15px}
+  .step-name,.of-step{font-size:10px;line-height:1.25}
+  .step-sub{display:none}
+  .kpi-grid,.buf-tiles{grid-template-columns:repeat(3,1fr);gap:5px}
+  .kpi-card,.buf-tile{padding:6px 7px;flex-direction:column;align-items:flex-start;gap:2px}
+  .kpi-title,.bt-name{font-size:10px}
+  .kpi-val{font-size:15px}
+  .buf-tile .bt-num{font-size:20px}
+  .kpi-sub,.bt-sub,.sign-note,.guard-peers{display:none}
+  .form-row,.order-cols{grid-template-columns:1fr}
+  .hdr-h1{font-size:14px}
+  .hdr-clock{display:none}
+  .coach-bar{padding:8px 10px}
+  .coach-step{font-size:14px}
   .coach-right{align-items:flex-start;width:100%}
   .coach-prog{width:100%}
+  button{min-height:40px}
+  .btn-sm{min-height:32px}
+  input[type=text],input[type=number],select,textarea{font-size:16px}
 }
 </style>
 </head>
@@ -1081,8 +1095,9 @@ function renderP2Workspace(st){
       <div class="code-box">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
           <span style="font-size:12px;color:var(--green);font-weight:700">2 号比赛版.py · 四项手写函数（按 F5 或点按钮校验）</span>
-          <div style="display:flex;gap:5px">
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
             <button class="btn-sm btn-green" onclick="checkP2Code()">校验并应用 F5</button>
+            <button class="btn-sm btn-ghost" onclick="insert4Spaces('p2CodeArea','p2')">+4空格</button>
             <button class="btn-sm btn-ghost" onclick="resetP2Blank()">还原空白模板</button>
             <button class="btn-sm btn-ghost" onclick="fillP2Answer()">填入标准答案</button>
           </div>
@@ -1271,7 +1286,8 @@ function renderRouteModalBody(){
     </details>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;flex-wrap:wrap;gap:6px">
       <b style="font-size:13px">路由函数体 · publish(send, tasks)</b>
-      <div style="display:flex;gap:6px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn-sm btn-ghost" onclick="insert4Spaces('routeEditor','route')">+4空格(Tab)</button>
         <button class="btn-sm btn-ghost" onclick="clearRouteDraft()">清空自练</button>
         <button class="btn-sm btn-ghost" onclick="fillRouteStd()">填入标准写法</button>
       </div>
@@ -1340,7 +1356,7 @@ function renderOrderModalBody(){
   $('dlgOrderBody').innerHTML=`
     <div class="order-flow">${flow.map((f,i)=>`<div class="of-step ${i<stageIdx?'done':(i===stageIdx?'cur':'')}">${i+1}. ${f}</div>`).join('')}</div>
     ${!st.routeReady?'<div class="lock-banner" style="margin-top:0;margin-bottom:10px">🔒 路由联锁生效：请先在 3 号主界面点击「现场编程」通过 F5 审计，接单派工按钮已禁用</div>':''}
-    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-bottom:12px">
+    <div class="order-cols">
       <div class="kv" style="padding:12px">
         <div class="k">当前维修配料工单</div>
         <div style="font-size:24px;font-weight:800;font-family:var(--mono);margin:4px 0">${ORDER_ID} <span class="badge-batch">${st.staged||st.dispatched||st.archived?BATCH_ID:'待调单'}</span></div>
@@ -1557,6 +1573,14 @@ function checkP2Code(forced){
   toast(p2CodeMsg);
   render();
 }
+function insert4Spaces(id,kind){
+  const el=$(id);if(!el)return;
+  const s=el.selectionStart??el.value.length, end=el.selectionEnd??el.value.length;
+  el.value=el.value.slice(0,s)+'    '+el.value.slice(end);
+  el.selectionStart=el.selectionEnd=s+4;
+  el.focus();
+  if(kind==='route') routeCodeDraft=el.value; else p2CodeDraft=el.value;
+}
 function handleCodeTab(e,kind){
   if(e.key==='Tab'){
     e.preventDefault();
@@ -1723,7 +1747,7 @@ if(location.protocol==='https:'||location.hostname==='localhost'||location.hostn
   const js=document.createElement('script');js.src='mqtt.min.js';document.head.append(js);
   if('serviceWorker' in navigator){
     navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
-      .then(()=>$('cacheStatus').textContent='单人离线可用 · HMI v3')
+      .then(()=>$('cacheStatus').textContent='单人离线可用 · HMI v4')
       .catch(()=>$('cacheStatus').textContent='离线缓存未启用');
   }
   if(/^#[a-f0-9]{8}$/i.test(location.hash)){$('roomCodeIn').value=location.hash.slice(1);openRooms();}
